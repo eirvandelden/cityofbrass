@@ -14,6 +14,6 @@ class ChangelogFragmentsTest < ActiveSupport::TestCase
 
   private
     def fragments
-      DIRECTORY.glob("*.md").reject { |path| path.basename.to_s == "README.md" }
+      DIRECTORY.glob("**/*.md").reject { |path| path.basename.to_s == "README.md" }
     end
 end
