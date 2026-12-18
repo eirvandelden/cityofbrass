@@ -421,7 +421,7 @@ Not checked: cityofbrass declined Steep and rbs_rails (neither is in the Gemfile
 Per changed file, the unit tests expected:
 - `lib/versioning/level.rb`: `parse refuses an unknown level`, `max picks major`.
 - `lib/versioning/version.rb`: `parse reads X.Y.Z`, `refuses a v prefix`, `bump raises each level`, `in_source reads the VERSION literal`, `stamp rewrites the VERSION literal`, `compares versions`.
-- `lib/versioning/fragment.rb`: the mvpa.css fragment cases without the overrides cases.
+- `lib/versioning/fragment.rb`: the mvpa.css fragment cases without the overrides cases, plus `refuses an empty section`.
 - `lib/versioning/bump.rb`: `plan bumps by the highest level`, `notes order Added Changed Fixed`, `notes number the upgrading steps`, `no fragment plans a patch with only the heading`, `stamp_changelog inserts before the newest entry`, `stamp_changelog refuses a heading that exists`.
 - `lib/versioning/shell.rb`: `call returns the output`, `call raises Failed when the command fails`.
 - `lib/versioning/repository.rb`: the mvpa.css repository cases with cityofbrass paths and the `Version X.Y.Z` subject; no failing-checks case, since there are no checks.
