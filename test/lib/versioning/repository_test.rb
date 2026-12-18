@@ -109,6 +109,21 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
     assert_equal %w[ 2.0.0 ], sh(@work, "git", "tag", "--list").lines.map(&:strip)
   end
 
+  test "a rejected attempt asks origin for its tags once" do
+    merge("minor")
+    reject_pushes
+    calls = []
+    recorder = Object.new
+    recorder.define_singleton_method(:call) do |command|
+      calls << command if command[1] == "ls-remote"
+      @inner.call(command)
+    end
+    recorder.instance_variable_set(:@inner, @runner)
+
+    assert_raises(Versioning::Shell::Failed) { Versioning::Repository.new(root: @work, runner: recorder).publish }
+    assert_equal [ %w[ git ls-remote --tags origin ] ] * Versioning::Repository::ATTEMPTS, calls
+  end
+
   test "a major fragment arriving mid run is in the retried version" do
     merge("minor")
     race_with_late_major

@@ -158,11 +158,16 @@ module Versioning
       end
 
       def rollback
-        git("tag", "--list", TAGS).lines.map(&:strip).each do |tag|
-          git("tag", "-d", tag) if git("ls-remote", "--tags", "origin", "refs/tags/#{tag}").strip.empty?
-        end
+        remote = remote_tags
+        git("tag", "--list", TAGS).lines.map(&:strip).each { |tag| git("tag", "-d", tag) unless remote.include?(tag) }
         git("reset", "--hard", "origin/#{@branch}")
         nil
+      end
+
+      def remote_tags
+        git("ls-remote", "--tags", "origin").lines.map do |line|
+          line.split.last.delete_prefix("refs/tags/").delete_suffix("^{}")
+        end
       end
 
       def published(version)
