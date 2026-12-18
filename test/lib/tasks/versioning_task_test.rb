@@ -35,7 +35,7 @@ class VersioningTaskTest < ActiveSupport::TestCase
 
   test "the app boots for the task without libvips, which the release job does not install" do
     without_libvips = Rails.root.join("test/support/without_libvips")
-    environment = { "RAILS_ENV" => "test", "CI" => "1", "PUBLISH_VERSION" => nil, "RUBYOPT" => "-I#{without_libvips}" }
+    environment = { "RAILS_ENV" => "test", "PUBLISH_VERSION" => nil, "RUBYOPT" => "-I#{without_libvips}" }
     script = "print ActiveStorage::VIPS_AVAILABLE"
     output, status = Open3.capture2e(environment, "bin/rails", "runner", script, chdir: Rails.root.to_s)
 
