@@ -309,7 +309,7 @@ Not checked: cityofbrass declined Steep and rbs_rails (neither is in the Gemfile
 ### Complexity
 
 - No database queries. The task depends on `:environment` (RuboCop's `Rails/RakeEnvironment` requires it), so the app boots, but Active Record connects lazily and nothing in the publish path queries it.
-- Boot cost: one full app boot in the test environment (`RAILS_ENV=test`, as CI's test job boots it, with no secrets needed), cold, without bootsnap. On GitHub Actions `CI` is set, so the test environment eager-loads the app, as the CI test job already does. Measure at implement time with `time bin/rails -T versioning`.
+- Boot cost: one full app boot in the test environment (`RAILS_ENV=test`, as CI's test job boots it, with no secrets needed), cold, without bootsnap. The test environment never eager-loads (`config.eager_load = false`), so the boot loads only what the task touches. Measure at implement time with `time bin/rails -T versioning`.
 - The release job installs the whole bundle (`install-gems: true`), native gems included: minutes on a cache miss, seconds on a hit.
 - One publish attempt runs about 14 + F subprocesses, F being the number of waiting fragments (one `git log --diff-filter=A` each, to sort them). At most 3 attempts. Reconcile adds about 3 per version commit that lacks a GitHub release.
 - `git log` reads every commit subject once per attempt: linear in the commit count, milliseconds for this history.
