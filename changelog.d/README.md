@@ -17,6 +17,6 @@ level: minor
 - `minor` for a new capability.
 - `patch` for a fix, a dependency bump and anything else.
 
-A `major` fragment needs a numbered `### Upgrading` section; a lower level must not have one. A step may continue on lines indented by at least two spaces, such as a fenced snippet; blank lines inside the section are dropped, and any other line there is refused. Sections are `### Added`, `### Changed`, `### Fixed` and `### Upgrading`.
+A `major` fragment needs a numbered `### Upgrading` section; a lower level must not have one. A step may continue on lines indented by at least two spaces, such as a fenced snippet; blank lines inside the section are dropped, and any other line there is refused. Sections are `### Added`, `### Changed`, `### Fixed` and `### Upgrading`; each needs text, and an empty section is refused.
 
 A fragment that does not read fails the pull request's CI and stops the release workflow until it is fixed.

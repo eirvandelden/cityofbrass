@@ -28,6 +28,9 @@ module Versioning
 
       pairs = rest.each_slice(2).map { |heading, text| [ heading.strip, text.strip ] }
       check_headings(pairs.map(&:first), path)
+      empty = pairs.find { |_heading, text| text.empty? }
+      raise Invalid, "#{path}: section #{empty.first} is empty" if empty
+
       pairs.to_h
     end
 

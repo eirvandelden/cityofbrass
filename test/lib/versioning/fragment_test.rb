@@ -37,6 +37,12 @@ class Versioning::FragmentTest < ActiveSupport::TestCase
     end
   end
 
+  test "refuses an empty section" do
+    assert_invalid "section Added is empty" do
+      read("---\nlevel: minor\n---\n\n### Added\n\n### Fixed\n- x\n")
+    end
+  end
+
   test "refuses a repeated section" do
     assert_invalid "appears twice" do
       read("---\nlevel: minor\n---\n\n### Added\n- x\n### Added\n- y\n")
