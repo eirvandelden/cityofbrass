@@ -127,6 +127,7 @@ classDiagram
     +version() Version
     +notes() String
     +consumed() Array
+    +stamp_version(source) String
     +stamp_changelog(text) String
   }
   class Version {
@@ -254,6 +255,8 @@ class Versioning::Bump
   def notes
   #: () -> Array[String]
   def consumed
+  #: (String) -> String       the version file source with the planned Version in its VERSION literal
+  def stamp_version(source)
   #: (String) -> String       CHANGELOG.md with the notes before the first "## <digit>" heading; refuses a heading that exists
   def stamp_changelog(text)
 end
@@ -311,7 +314,7 @@ Not checked: cityofbrass declined Steep and rbs_rails (neither is in the Gemfile
 - No database queries. The task depends on `:environment` (RuboCop's `Rails/RakeEnvironment` requires it), so the app boots, but Active Record connects lazily and nothing in the publish path queries it.
 - Boot cost: one full app boot in the test environment (`RAILS_ENV=test`, as CI's test job boots it, with no secrets needed), cold, without bootsnap. The test environment never eager-loads (`config.eager_load = false`), so the boot loads only what the task touches. Measure at implement time with `time bin/rails -T versioning`.
 - The release job installs the whole bundle (`install-gems: true`), native gems included: minutes on a cache miss, seconds on a hit.
-- One publish attempt runs about 14 + F subprocesses, F being the number of waiting fragments (one `git log --diff-filter=A` each, to sort them). At most 3 attempts. Reconcile adds about 3 per version commit that lacks a GitHub release.
+- One publish attempt runs about 14 + F subprocesses, F being the number of waiting fragments (one `git log --diff-filter=A` each, to sort them). A rejected attempt adds one `git ls-remote --tags origin` for its rollback, whatever the number of tags. At most 3 attempts. Reconcile adds about 3 per version commit that lacks a GitHub release.
 - `git log` reads every commit subject once per attempt: linear in the commit count, milliseconds for this history.
 
 ### Invariants
