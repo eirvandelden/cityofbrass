@@ -15,7 +15,7 @@ class PublishAcceptanceTest < ActiveSupport::TestCase
     assert_equal %w[ 2.0.0 v1.7.0 v1.7.1 ], origin_tags.sort
     assert_includes origin_file("CHANGELOG.md"), "## 2.0.0 - 2026-02-03"
     assert_includes origin_file("lib/city_of_brass/version.rb"), 'VERSION = "2.0.0"'
-    assert_equal %w[ 2.0.0 ], created_releases
+    assert_equal %w[ 2.0.0 ], created_github_releases
   end
 
   test "two fragments publish one major version" do
@@ -25,6 +25,6 @@ class PublishAcceptanceTest < ActiveSupport::TestCase
 
     assert_equal %w[ 2.0.0 v1.7.0 v1.7.1 ], origin_tags.sort
     assert_equal 1, origin_log.count { |subject| subject.start_with?("Version") }
-    assert_equal %w[ 2.0.0 ], created_releases
+    assert_equal %w[ 2.0.0 ], created_github_releases
   end
 end

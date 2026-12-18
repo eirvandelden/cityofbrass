@@ -55,7 +55,7 @@ class Versioning::RepositoryTest < ActiveSupport::TestCase
     assert_includes origin_file("lib/city_of_brass/version.rb"), 'VERSION = "2.1.0"'
     assert_equal "changelog.d/README.md",
 sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
-    assert_equal %w[ 2.1.0 ], created_releases
+    assert_equal %w[ 2.1.0 ], created_github_releases
   end
 
   test "a merge without a fragment publishes a patch" do
@@ -151,7 +151,7 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
     repository.publish
     other = sh(@origin, "git", "rev-parse", "main~1").strip
     sh(@origin, "git", "update-ref", "refs/tags/2.1.0", other)
-    @runner.releases
+    @runner.github_releases
 
     assert_raises(Versioning::Shell::Failed) { repository.reconcile }
     assert_equal other, sh(@origin, "git", "rev-parse", "2.1.0").strip
@@ -167,7 +167,7 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
     merge("patch", name: "second")
     repository.publish
 
-    assert_equal %w[ 2.1.0 2.1.1 ], created_releases.last(2)
+    assert_equal %w[ 2.1.0 2.1.1 ], created_github_releases.last(2)
   end
 
   test "reconcile repairs every version commit without a tag or GitHub release oldest first" do
@@ -177,10 +177,10 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
     repository.publish
     %w[ 2.1.0 2.1.1 ].each { |tag| [ @origin, @work ].each { |dir| sh(dir, "git", "tag", "-d", tag) } }
     @runner.gh_calls.clear
-    @runner.releases
+    @runner.github_releases
     repository.reconcile
 
-    assert_equal %w[ 2.1.0 2.1.1 ], created_releases
+    assert_equal %w[ 2.1.0 2.1.1 ], created_github_releases
     assert_equal %w[ 2.0.0 2.1.0 2.1.1 ], origin_tags.sort
   end
 

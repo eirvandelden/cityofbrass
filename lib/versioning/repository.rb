@@ -32,8 +32,8 @@ module Versioning
     # Tags the version commits after the newest one with a GitHub release, then makes their GitHub releases.
     def reconcile
       commits = version_commits
-      released = github_release_tags
-      newest = commits.rindex { |_sha, version| released.include?(version) }
+      with_github_release = github_release_tags
+      newest = commits.rindex { |_sha, version| with_github_release.include?(version) }
       commits.drop(newest ? newest + 1 : 0).each { |sha, version| repair(sha, version) }
     end
 
@@ -76,7 +76,7 @@ module Versioning
         raise Shell::Failed, "tag #{tag} points at #{remote}, not #{sha}" if remote && remote != sha
 
         push_tag(tag, sha) unless remote
-        create_release(tag, sha)
+        create_github_release(tag, sha)
       end
 
       def push_tag(tag, sha)
@@ -84,7 +84,7 @@ module Versioning
         git("push", "origin", "refs/tags/#{tag}")
       end
 
-      def create_release(tag, sha)
+      def create_github_release(tag, sha)
         notes = section(git("show", "#{sha}:#{CHANGELOG_PATH}"), tag)
         @runner.call([ "gh", "release", "create", tag, "--verify-tag", "--title", tag, "--notes", notes ])
       end
@@ -171,7 +171,7 @@ module Versioning
       end
 
       def published(version)
-        create_release(version.to_s, git("rev-parse", "HEAD").strip)
+        create_github_release(version.to_s, git("rev-parse", "HEAD").strip)
         version
       end
   end

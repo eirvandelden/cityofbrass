@@ -15,11 +15,11 @@ module GitRepositoryTestHelper
     def initialize(root)
       @shell = Versioning::Shell.new(root)
       @gh_calls = []
-      @gh_releases = []
+      @github_releases = []
     end
 
-    def releases(*tags)
-      @gh_releases = tags
+    def github_releases(*tags)
+      @github_releases = tags
     end
 
     def call(command)
@@ -35,8 +35,8 @@ module GitRepositoryTestHelper
         list = command[1..2] == %w[ release list ]
         raise Versioning::Shell::Failed, "gh failed" if list ? list_fails : create_fails
 
-        @gh_releases << command[3] unless list
-        list ? "#{@gh_releases.join("\n")}\n" : ""
+        @github_releases << command[3] unless list
+        list ? "#{@github_releases.join("\n")}\n" : ""
       end
   end
 
@@ -107,7 +107,7 @@ module GitRepositoryTestHelper
     sh(@origin, "git", "show", "main:#{path}")
   end
 
-  def created_releases
+  def created_github_releases
     @runner.gh_calls.select { |call| call[1..2] == %w[ release create ] }.map { |call| call[3] }
   end
 
