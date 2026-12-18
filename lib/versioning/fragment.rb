@@ -9,7 +9,7 @@ module Versioning
 
     def self.read(path)
       front, body = split(File.read(path), path)
-      new(path, front, sections_of(body, path)).tap(&:validate)
+      new(path, front, sections_of(body, path))
     end
 
     def self.split(text, path)
@@ -51,6 +51,7 @@ module Versioning
       @path = path
       @front = front
       @sections = sections
+      validate
     end
 
     def level
@@ -64,12 +65,20 @@ module Versioning
       @upgrading_steps ||= steps_of(sections.fetch("Upgrading", ""))
     end
 
-    def validate
-      level
-      validate_upgrading
-    end
-
     private
+      def validate
+        level
+        validate_upgrading
+      end
+
+      def validate_upgrading
+        if level.major?
+          raise Invalid, "#{path}: a major fragment needs numbered ### Upgrading steps" if upgrading_steps.empty?
+        elsif sections.key?("Upgrading")
+          raise Invalid, "#{path}: ### Upgrading belongs to a major fragment"
+        end
+      end
+
       def steps_of(text)
         lines = text.lines(chomp: true).reject { |line| line.strip.empty? }
         lines.slice_before(/\A\d+\. /).map { |group| step_from(group) }
@@ -82,14 +91,6 @@ module Versioning
         end
 
         [ head.sub(/\A\d+\. /, ""), *continuation ].join("\n")
-      end
-
-      def validate_upgrading
-        if level.major?
-          raise Invalid, "#{path}: a major fragment needs numbered ### Upgrading steps" if upgrading_steps.empty?
-        elsif sections.key?("Upgrading")
-          raise Invalid, "#{path}: ### Upgrading belongs to a major fragment"
-        end
       end
   end
 end
