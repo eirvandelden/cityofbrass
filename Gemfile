@@ -31,7 +31,7 @@ gem "sdoc"
 
 gem "kt-paperclip"
 gem "image_processing", "~> 2.3"
-gem "ruby-vips"
+gem "ruby-vips", require: false # image_processing loads it on the first variant; booting must not need libvips
 gem "bcrypt"
 gem "foundation-rails", "5.5.3.2" # git: 'https://github.com/embersds/foundation-rails', branch: 'v5'
 gem "kaminari"
