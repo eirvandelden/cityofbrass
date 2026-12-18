@@ -371,7 +371,7 @@ Not checked: cityofbrass declined Steep and rbs_rails (neither is in the Gemfile
 - `test/lib/versioning/version_file_test.rb` — new, ported from mvpa.css: the committed version file parses.
 - `test/lib/release_workflow_test.rb` — new, the mvpa.css workflow assertions without the surface one, in the style of `test/lib/ci_workflow_test.rb`, plus `PUBLISH_VERSION` only on the publish step.
 - `test/lib/tasks/versioning_task_test.rb` — new, through `TaskDefinitions.read_once`. It calls `Rake::Task["versioning:publish"].execute` inside `assert_raises(SystemExit)` (`invoke` runs a task once per process), unsets and restores `ENV["PUBLISH_VERSION"]`, and checks `git rev-parse HEAD` and `git status --porcelain` are unchanged.
-- `test/lib/changelog_fragments_test.rb` — new: every committed `changelog.d/*.md` except `README.md` reads (the same set `Repository` lists), and the README does not start with front matter.
+- `test/lib/changelog_fragments_test.rb` — new: every `.md` that `git ls-files changelog.d` lists, nested and dotfiles included, except `changelog.d/README.md`, reads (the same set `Repository` lists), and the README does not start with front matter.
 - `GLOSSARY.md` — the six agreed terms. The plan stage commits them on acceptance (`docs: glossary terms for release-on-merge`), before implement starts; implement does not touch it.
 
 ## Order of work
