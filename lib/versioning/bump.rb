@@ -24,6 +24,10 @@ module Versioning
       @fragments.map(&:path)
     end
 
+    def stamp_version(source)
+      version.stamp(source)
+    end
+
     def stamp_changelog(text)
       heading = notes[/\A## .*$/]
       raise ArgumentError, "#{heading} exists" if text.include?("#{heading}\n")

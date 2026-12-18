@@ -52,6 +52,12 @@ class Versioning::BumpTest < ActiveSupport::TestCase
     assert_equal [ one.path ], plan("1.0.0", one).consumed
   end
 
+  test "stamp_version rewrites the VERSION literal to the planned version" do
+    stamped = plan("1.0.0", fragment("minor", "a")).stamp_version(%(module CityOfBrass\n  VERSION = "1.0.0"\nend\n))
+
+    assert_includes stamped, %(VERSION = "1.1.0")
+  end
+
   test "stamp_changelog inserts before the newest entry" do
     stamped = plan("1.0.0",
 fragment("minor", "a")).stamp_changelog("# Changelog\n\nnote\n\n## 1.0.0 - 2026-01-01\n\nold\n")

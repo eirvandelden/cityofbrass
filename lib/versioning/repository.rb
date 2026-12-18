@@ -133,7 +133,7 @@ module Versioning
       end
 
       def stamp(bump)
-        write(VERSION_PATH) { |source| bump.version.stamp(source) }
+        write(VERSION_PATH) { |source| bump.stamp_version(source) }
         write(CHANGELOG_PATH) { |text| bump.stamp_changelog(text) }
       end
 
