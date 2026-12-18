@@ -76,6 +76,9 @@ Every merge to `main` produces a new version `X.Y.Z` (semantic versioning, no `v
 - Delivery: autonomous without Codex — Etienne's choice for this chore.
 - Glossary gets Version, Fragment, Level, Bump, Version commit and GitHub release — so the words a PR author, the code and GitHub use are unambiguous.
 - Build the Rails-native design, not a copy of `script/semver` — fits the app's lib/, rake and test/lib conventions; one test command.
+- Fix the bundler-audit advisories inside this branch, one commit per gem (rack 3.2.9, addressable 2.10.0, crass 1.0.10, image_processing 2.3.1) — the audit is a required delivery check and was red on `main`; Etienne chose this branch over a separate one.
+- image_processing 2 needs `ruby-vips` named in the Gemfile; add it and let `mini_magick` leave the lock — the app processes variants with vips only.
+- Inline RBS signatures are deferred to issue #177 — RuboCop rewrites `#:`, and this change edits no linter config.
 
 ## Open questions
 
