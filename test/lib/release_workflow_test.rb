@@ -5,14 +5,14 @@ require "yaml"
 class ReleaseWorkflowTest < ActiveSupport::TestCase
   PUBLISH = "bin/rails versioning:publish".freeze
 
-  test "the release runs one at a time" do
+  test "the release workflow runs one at a time" do
     concurrency = workflow["concurrency"]
 
     assert_equal "release", concurrency["group"]
     assert_not concurrency["cancel-in-progress"]
   end
 
-  test "the release pushes atomically from main" do
+  test "the release workflow pushes atomically from main" do
     checkout = steps.find { |step| step["uses"].to_s.start_with?("actions/checkout") }
 
     assert_equal "main", checkout["with"]["ref"]
@@ -22,7 +22,7 @@ class ReleaseWorkflowTest < ActiveSupport::TestCase
     assert_includes Rails.root.join("lib/versioning/repository.rb").read, '"--atomic"'
   end
 
-  test "the release uses only the github token" do
+  test "the release workflow uses only the github token" do
     assert_equal [ "GITHUB_TOKEN" ], path.read.scan(/secrets\.(\w+)/).flatten.uniq
     assert_equal({ "contents" => "write" }, workflow["jobs"]["release"]["permissions"])
   end
@@ -50,7 +50,7 @@ class ReleaseWorkflowTest < ActiveSupport::TestCase
     third_party.each { |uses| assert_match(/@\h{40}\z/, uses, "#{uses} is a mutable reference") }
   end
 
-  test "the release runs the task on a push to main and by hand" do
+  test "the release workflow runs the task on a push to main and by hand" do
     assert_equal [ "main" ], workflow["on"]["push"]["branches"]
     assert workflow["on"].key?("workflow_dispatch")
     assert_includes publish_step["run"], PUBLISH

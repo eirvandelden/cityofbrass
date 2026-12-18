@@ -32,7 +32,7 @@ module Versioning
     # Tags the version commits after the newest one with a GitHub release, then makes their GitHub releases.
     def reconcile
       commits = version_commits
-      released = release_tags
+      released = github_release_tags
       newest = commits.rindex { |_sha, version| released.include?(version) }
       commits.drop(newest ? newest + 1 : 0).each { |sha, version| repair(sha, version) }
     end
@@ -67,7 +67,7 @@ module Versioning
         end
       end
 
-      def release_tags
+      def github_release_tags
         @runner.call(%w[ gh release list --limit 200 --json tagName --jq .[].tagName ]).lines.map(&:strip)
       end
 

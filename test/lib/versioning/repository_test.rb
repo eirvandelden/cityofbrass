@@ -19,7 +19,7 @@ class Versioning::RepositoryTest < ActiveSupport::TestCase
     assert_nil repository.publish
     assert_not_predicate repository, :untagged_commits?
     assert_equal before, origin_log
-    assert_equal calls + 1, @runner.gh_calls.size, "only the release list runs"
+    assert_equal calls + 1, @runner.gh_calls.size, "only the GitHub release list runs"
   end
 
   test "publish returns the published version" do
@@ -141,7 +141,7 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
     assert_equal other, sh(@origin, "git", "rev-parse", "2.1.0").strip
   end
 
-  test "reconcile tags and releases a missed version commit" do
+  test "reconcile tags a missed version commit and makes its GitHub release" do
     merge("minor", name: "first")
     @runner.create_fails = true
     assert_raises(Versioning::Shell::Failed) { repository.publish }
@@ -154,7 +154,7 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
     assert_equal %w[ 2.1.0 2.1.1 ], created_releases.last(2)
   end
 
-  test "reconcile repairs every version commit without a tag or release oldest first" do
+  test "reconcile repairs every version commit without a tag or GitHub release oldest first" do
     merge("minor", name: "first")
     repository.publish
     merge("patch", name: "second")
