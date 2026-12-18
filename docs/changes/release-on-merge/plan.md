@@ -77,7 +77,7 @@ Every merge to `main` produces a new version `X.Y.Z` (semantic versioning, no `v
 - Glossary gets Version, Fragment, Level, Bump, Version commit and GitHub release — so the words a PR author, the code and GitHub use are unambiguous.
 - Build the Rails-native design, not a copy of `script/semver` — fits the app's lib/, rake and test/lib conventions; one test command.
 - Fix the bundler-audit advisories inside this branch, one commit per gem (rack 3.2.9, addressable 2.10.0, crass 1.0.10, image_processing 2.3.1) — the audit is a required delivery check and was red on `main`; Etienne chose this branch over a separate one.
-- image_processing 2 needs `ruby-vips` named in the Gemfile; add it and let `mini_magick` leave the lock — the app processes variants with vips only.
+- image_processing 2 needs `ruby-vips` named in the Gemfile; add it with `require: false` and let `mini_magick` leave the lock — the app processes variants with vips only, and Active Storage loads ruby-vips at boot behind a LoadError rescue, so Bundler must not require it: the release job's runner has no libvips.
 - Inline RBS signatures are deferred to issue #177 — RuboCop rewrites `#:`, and this change edits no linter config.
 
 ## Open questions
@@ -386,7 +386,7 @@ Not checked: cityofbrass declined Steep and rbs_rails (neither is in the Gemfile
 ## Risks
 
 - The release workflow pushes to `main` with `GITHUB_TOKEN`. Branch protection or a ruleset added later breaks it; `main` has none today.
-- Publishing depends on the whole app booting in the test environment: a gem that fails to install, an initializer or an engine `.rake` file that raises blocks every version. PR CI boots the same app in the same environment, so this should be rare. The step 9 dry run records that publish opens no database file.
+- Publishing depends on the whole app booting in the test environment: a gem that fails to install, an initializer or an engine `.rake` file that raises blocks every version. PR CI boots the same app in the same environment, but its test job installs libvips and the release job does not; `ruby-vips` is `require: false` so boot tolerates the missing library, and a test boots the app with libvips simulated absent. The step 9 dry run records that publish opens no database file.
 - A slow release job on a gem cache miss (native gems such as sqlite3 and nokogiri).
 - A visible `versioning:publish` task runs `git reset --hard`; the `PUBLISH_VERSION` guard protects a developer checkout, and every test that runs the task in the real checkout unsets `PUBLISH_VERSION` explicitly.
 - An invalid fragment that reaches `main` blocks every version until it is fixed. The changelog fragments test in PR CI guards the usual path.
@@ -407,6 +407,7 @@ Not checked: cityofbrass declined Steep and rbs_rails (neither is in the Gemfile
 - The version commit holds only the version file, `CHANGELOG.md` and removed fragments, and carries `[skip ci]` → `test/lib/versioning/repository_test.rb` `the version commit holds only the stamped paths`, `the version commit skips ci`
 - The workflow runs one at a time, pushes atomically from `main`, and gives the token and `PUBLISH_VERSION` only to the publish step → `test/lib/release_workflow_test.rb` (each assertion)
 - `versioning:publish` outside the workflow refuses and touches no git state → `test/lib/tasks/versioning_task_test.rb` `refuses without PUBLISH_VERSION and runs no git`
+- Invariant: the app boots for the task without libvips, as on the release job's runner → `test/lib/tasks/versioning_task_test.rb` `the app boots for the task without libvips, which the release job does not install`
 - Invariant: `bin/rails versioning:publish`, run with `PUBLISH_VERSION` unset, reaches the guard → `test/lib/tasks/versioning_task_test.rb` `the command reaches the guard`
 - Invariant: the committed `lib/city_of_brass/version.rb` holds a version `Version.in_source` reads → `test/lib/versioning/version_file_test.rb` `the version file holds a plain version`
 - Invariant: tags with a `v` prefix never count → `test/lib/versioning/version_test.rb` `refuses a v prefix`, and the acceptance test above
