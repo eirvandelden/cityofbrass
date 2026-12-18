@@ -18,10 +18,10 @@ class ChangelogFragmentsTest < ActiveSupport::TestCase
   private
     # The same set Versioning::Repository reads: every tracked .md under changelog.d, dotfiles included.
     def fragments
-      listed, status = Open3.capture2("git", "ls-files", "changelog.d", chdir: Rails.root.to_s)
+      listed, status = Open3.capture2("git", "ls-files", "-z", "changelog.d", chdir: Rails.root.to_s)
 
       assert_predicate status, :success?
 
-      listed.lines.map(&:chomp).select { |path| path.end_with?(".md") } - [ "changelog.d/README.md" ]
+      listed.split("\0").select { |path| path.end_with?(".md") } - [ "changelog.d/README.md" ]
     end
 end

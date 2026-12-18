@@ -58,6 +58,15 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
     assert_equal %w[ 2.1.0 ], created_github_releases
   end
 
+  test "a fragment with a non-ASCII file name is read and removed" do
+    merge("minor", name: "café")
+    repository.publish
+
+    assert_includes origin_file("CHANGELOG.md"), "**café**"
+    assert_equal "changelog.d/README.md",
+                 sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
+  end
+
   test "a merge without a fragment publishes a patch" do
     write("README.md", "docs\n")
     commit_all("docs only")

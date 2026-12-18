@@ -113,7 +113,7 @@ module Versioning
       end
 
       def fragment_paths
-        listed = git("ls-files", FRAGMENTS).lines.map(&:chomp).select { |path| path.end_with?(".md") }
+        listed = git("ls-files", "-z", FRAGMENTS).split("\0").select { |path| path.end_with?(".md") }
         (listed - [ "#{FRAGMENTS}/README.md" ]).sort_by { |path| [ added_at(path), path ] }
       end
 
@@ -143,7 +143,7 @@ module Versioning
       end
 
       def verify_commit
-        changed = git("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").lines.map(&:chomp)
+        changed = git("diff-tree", "-z", "--no-commit-id", "--name-only", "-r", "HEAD").split("\0")
         stray = changed.reject { |path| STAMPED.include?(path) || path.start_with?("#{FRAGMENTS}/") }
         raise Shell::Failed, "the version commit would hold #{stray.join(', ')}" if stray.any?
       end
