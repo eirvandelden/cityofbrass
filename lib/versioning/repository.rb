@@ -26,7 +26,7 @@ module Versioning
         version = attempt
         return published(version) if version
       end
-      raise Shell::Failed, "the version push was rejected #{ATTEMPTS} times"
+      raise Shell::Failed, "the version push was rejected #{ATTEMPTS} times: #{@push_error}"
     end
 
     # Tags the version commits after the newest one with a GitHub release, then makes their GitHub releases.
@@ -152,7 +152,8 @@ module Versioning
         git("update-ref", "refs/tags/#{version}", "HEAD")
         git("push", "--atomic", "origin", "HEAD:refs/heads/#{@branch}", "refs/tags/#{version}")
         true
-      rescue Shell::Failed
+      rescue Shell::Failed => error
+        @push_error = error.message
         false
       end
 

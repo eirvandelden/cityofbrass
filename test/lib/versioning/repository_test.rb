@@ -102,7 +102,8 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
     reject_pushes
     before = origin_log
 
-    assert_raises(Versioning::Shell::Failed) { repository.publish }
+    error = assert_raises(Versioning::Shell::Failed) { repository.publish }
+    assert_includes error.message, "protected branch"
     assert_equal before, origin_log
     assert_equal %w[ 2.0.0 ], origin_tags
     assert_equal %w[ 2.0.0 ], sh(@work, "git", "tag", "--list").lines.map(&:strip)
@@ -195,7 +196,7 @@ sh(@origin, "git", "ls-tree", "-r", "--name-only", "main", "changelog.d").strip
   private
     def reject_pushes
       hook = File.join(@origin, "hooks/pre-receive")
-      File.write(hook, "#!/bin/sh\nexit 1\n")
+      File.write(hook, "#!/bin/sh\necho 'refusing: protected branch' >&2\nexit 1\n")
       FileUtils.chmod(0o755, hook)
     end
 
