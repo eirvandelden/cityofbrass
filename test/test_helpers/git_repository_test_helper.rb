@@ -44,7 +44,7 @@ module GitRepositoryTestHelper
     @tmp = Dir.mktmpdir
     @origin = File.join(@tmp, "origin.git")
     @work = File.join(@tmp, "work")
-    ENV.delete("GIT_DIR")
+    @git_dir = ENV.delete("GIT_DIR")
     sh(@tmp, "git", "init", "-q", "--bare", "-b", "main", @origin)
     sh(@tmp, "git", "clone", "-q", @origin, @work)
     configure(@work)
@@ -54,6 +54,7 @@ module GitRepositoryTestHelper
 
   def teardown_repository
     FileUtils.remove_entry(@tmp)
+    ENV["GIT_DIR"] = @git_dir if @git_dir
   end
 
   def repository(**options)
