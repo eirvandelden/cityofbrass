@@ -1,5 +1,7 @@
 require "test_helper"
 require "open3"
+require "minitest/mock"
+require "versioning"
 
 class VersioningTaskTest < ActiveSupport::TestCase
   test "refuses without PUBLISH_VERSION and runs no git" do
@@ -11,6 +13,14 @@ class VersioningTaskTest < ActiveSupport::TestCase
     end
 
     assert_equal before, git_state
+  end
+
+  test "prints the published version" do
+    assert_equal "published 2.0.0\n", publish_output(Versioning::Version.parse("2.0.0"))
+  end
+
+  test "says nothing to publish when nothing merged since the last version" do
+    assert_equal "nothing to publish\n", publish_output(nil)
   end
 
   test "the command reaches the guard" do
@@ -34,6 +44,16 @@ class VersioningTaskTest < ActiveSupport::TestCase
   end
 
   private
+    def publish_output(published)
+      TaskDefinitions.read_once
+      repository = Struct.new(:publish).new(published)
+      output = nil
+      with_publish_version("1") do
+        Versioning::Repository.stub(:new, repository) { output, = capture_io { Rake::Task["versioning:publish"].execute } }
+      end
+      output
+    end
+
     def git_state
       %w[ rev-parse\ HEAD status\ --porcelain ].map { |command| `git -C #{Rails.root} #{command}` }
     end
