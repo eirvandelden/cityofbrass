@@ -411,7 +411,7 @@ Not checked: cityofbrass declined Steep and rbs_rails (neither is in the Gemfile
 - Invariant: the committed `lib/city_of_brass/version.rb` holds a version `Version.in_source` reads → `test/lib/versioning/version_file_test.rb` `the version file holds a plain version`
 - Invariant: tags with a `v` prefix never count → `test/lib/versioning/version_test.rb` `refuses a v prefix`, and the acceptance test above
 - Invariant: the next Version exceeds the version file and every tag → `test/lib/versioning/repository_test.rb` `the latest version is the max of the version file and the tags`, `an unreadable version file stops the run`
-- Invariant: every version commit ends with a tag and a GitHub release → `test/lib/versioning/repository_test.rb` `reconcile tags and releases a missed version commit`
+- Invariant: every version commit ends with a tag and a GitHub release → `test/lib/versioning/repository_test.rb` `reconcile tags a missed version commit and makes its GitHub release`
 - The task works end to end outside the test fixture and opens no database file → check: step 9's dry run, recorded with `delivery-evidence record --kind check`
 
 Per changed file, the unit tests expected:
