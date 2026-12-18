@@ -7,13 +7,11 @@ module Versioning
 
     SECTIONS = %w[ Added Changed Fixed Upgrading ].freeze
 
-    # : (String) -> Fragment
     def self.read(path)
       front, body = split(File.read(path), path)
       new(path, front, sections_of(body, path)).tap(&:validate)
     end
 
-    # : (String, String) -> Array[untyped]
     def self.split(text, path)
       match = text.match(/\A---\n(.*?)\n---\n?(.*)\z/m) or raise Invalid, "#{path}: no front matter"
       front = YAML.safe_load(match[1]) || {}
@@ -24,7 +22,6 @@ module Versioning
       raise Invalid, "#{path}: #{error.message}"
     end
 
-    # : (String, String) -> Hash[String, String]
     def self.sections_of(body, path)
       stray, *rest = body.split(/^### (.+)$/)
       raise Invalid, "#{path}: text before the first ### heading" unless stray.to_s.strip.empty?
@@ -34,7 +31,6 @@ module Versioning
       pairs.to_h
     end
 
-    # : (Array[String], String) -> void
     def self.check_headings(headings, path)
       raise Invalid, "#{path}: a fragment needs at least one section" if headings.empty?
 
@@ -47,18 +43,16 @@ module Versioning
 
     private_class_method :split, :sections_of, :check_headings
 
-    attr_reader :sections # : Hash[String, String]
+    attr_reader :sections
 
-    attr_reader :path # : String
+    attr_reader :path
 
-    # : (String, Hash[String, untyped], Hash[String, String]) -> void
     def initialize(path, front, sections)
       @path = path
       @front = front
       @sections = sections
     end
 
-    # : () -> Level
     def level
       @level ||= Level.parse(@front["level"])
     rescue Invalid => error
@@ -66,12 +60,10 @@ module Versioning
     end
 
     # Each numbered step of the ### Upgrading section, with its indented continuation lines.
-    # : () -> Array[String]
     def upgrading_steps
       @upgrading_steps ||= steps_of(sections.fetch("Upgrading", ""))
     end
 
-    # : () -> void
     def validate
       level
       validate_upgrading

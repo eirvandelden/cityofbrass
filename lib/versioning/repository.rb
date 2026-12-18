@@ -9,7 +9,6 @@ module Versioning
     CHANGELOG_PATH = "CHANGELOG.md".freeze
     STAMPED = [ VERSION_PATH, CHANGELOG_PATH ].freeze
 
-    # : (?root: String, ?branch: String, ?runner: Shell, ?clock: ^() -> Date) -> void
     def initialize(root: Dir.pwd, branch: "main", runner: Shell.new(root), clock: -> { Date.current })
       @root = root
       @branch = branch
@@ -18,7 +17,6 @@ module Versioning
     end
 
     # The published Version, or nil when main has no untagged commit.
-    # : () -> Version?
     def publish
       ATTEMPTS.times do
         refresh
@@ -32,7 +30,6 @@ module Versioning
     end
 
     # Tags the version commits after the newest one with a GitHub release, then makes their GitHub releases.
-    # : () -> void
     def reconcile
       commits = version_commits
       released = release_tags
@@ -41,14 +38,12 @@ module Versioning
     end
 
     # The max of the version file in the checkout and the X.Y.Z tags.
-    # : () -> Version
     def latest_version
       current = Version.in_source(File.read(File.join(@root, VERSION_PATH)))
       tagged = git("tag", "--list", TAGS).lines.filter_map { |tag| parse(tag.strip) }
       [ current, *tagged ].max
     end
 
-    # : () -> bool
     def untagged_commits?
       last = version_commits.last
       last ? git("rev-list", "--count", "#{last.first}..HEAD").to_i.positive? : true

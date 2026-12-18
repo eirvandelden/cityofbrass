@@ -3,32 +3,27 @@ module Versioning
   class Bump
     ORDER = %w[ Added Changed Fixed ].freeze
 
-    # : (latest: Version, fragments: Array[Fragment], date: Date) -> Bump
     def self.plan(latest:, fragments:, date:)
       level = fragments.map(&:level).max || Level.parse("patch")
       new(latest.bump(level), fragments, date)
     end
 
-    attr_reader :version # : Version
+    attr_reader :version
 
-    # : (Version, Array[Fragment], Date) -> void
     def initialize(version, fragments, date)
       @version = version
       @fragments = fragments
       @date = date
     end
 
-    # : () -> String
     def notes
       [ "## #{version} - #{@date.strftime('%Y-%m-%d')}", *bulleted, upgrading ].compact.join("\n\n") + "\n"
     end
 
-    # : () -> Array[String]
     def consumed
       @fragments.map(&:path)
     end
 
-    # : (String) -> String
     def stamp_changelog(text)
       heading = notes[/\A## .*$/]
       raise ArgumentError, "#{heading} exists" if text.include?("#{heading}\n")

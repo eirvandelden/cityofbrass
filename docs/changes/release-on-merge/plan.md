@@ -340,6 +340,8 @@ Not checked: cityofbrass declined Steep and rbs_rails (neither is in the Gemfile
 - This change's own fragment (`changelog.d/release-on-merge.md`) is `level: major`, with `### Added` for versions and the changelog, and `### Upgrading` steps: tags drop the `v` prefix from 2.0.0 on; read the version from `CityOfBrass::VERSION` or the tag; every pull request adds a fragment.
 - The git fixture lives in `test/test_helpers/git_repository_test_helper.rb`, which `test_helper.rb` already loads.
 
+- Departure found at implement time: the repository's RuboCop config autocorrects the inline RBS signature `#:` to `# :` (`Layout/LeadingCommentSpace`), which breaks it, and the plan forbids a linter config edit. The new code carries no `#:` signatures. Steep is not used here, so nothing reads them.
+
 ## Integration points
 
 - GitHub Actions: `release.yml` on push to `main` and `workflow_dispatch`; `GITHUB_TOKEN` with `contents: write`; `gh release list` and `gh release create`.
