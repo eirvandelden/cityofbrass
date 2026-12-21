@@ -47,3 +47,28 @@ Design: none beyond round 1.
 Findings:
 
 - None open. Untracked `bin/ci` stays out of the branch (dismissed in round 1).
+
+## Round 3 — 2026-12-21T15:49:28Z — 4316d92
+
+Scope: the nine commits after round 2 (fceca91 token test, e2efdf3 variant test, seven advisory gem commits d1ae255 to 4316d92), plus a re-run of every check on HEAD. No REVIEW.md at the repository root: the default passes applied (Bugs, Security, Compliance, Design).
+
+Checks run: `bundle exec rubocop --parallel` → 1112 files, no offenses. `bundle exec bundler-audit check --update` → No vulnerabilities found. `bundle exec brakeman -q` → 0 security warnings, 0 errors. `bin/rails test` → 1481 runs, 0 failures, 0 errors, 0 skips. `bin/rails test:system` → 9 runs, 0 failures, 0 errors, 0 skips. A first run of the three new test files failed with `SQLite3::BusyException` because the coordinator's `delivery-evidence` test run used the same test database at that time; after that run ended, the same files passed (8 runs, 0 failures).
+
+Compliance (plan.md revision 2), re-run on HEAD:
+
+- `Gemfile` diff prints exactly `-gem "image_processing", "~> 1.2"`, `+gem "image_processing", "~> 2.3"`, `+gem "ruby-vips"` → met.
+- Lock still holds `rubocop-eirvandelden (1.0.0)` at `66bb976d` → met.
+- One commit per advisory gem, each lock diff names only its gem: crass 1.0.8 → 1.0.10, addressable 2.9.2 → 2.10.0, action_text-trix 2.1.19 → 2.1.21, rack 3.2.8 → 3.2.9, jwt 3.3.0 → 3.3.2, omniauth 2.3.1 → 2.4.3; image_processing 1.14.0 → 2.3.1 also drops `mini_magick` and adds `ruby-vips` to DEPENDENCIES → met. Order matches the plan (smallest risk first, the major last).
+- `bundler-audit` reports No vulnerabilities found → met.
+- Variant limits → `test/models/gallery/variant_formats_test.rb` (both named tests, 600 × 450 JPEG and GIF fixtures, assert width and height with `Vips::Image.new_from_buffer`), committed before any gem moved → met.
+- Token still decodes with the secret and HS256 and carries the six payload keys → `test/integration/activeplay_virtual_table_token_test.rb`, committed before jwt moved; it restores `ACTIVEPLAY_SECRET` in teardown → met.
+- Browser check of gallery and rich-text previews → `delivery-evidence status` lists `browser image-variants` as fresh at 4316d92 → recorded.
+- No disable comment, no config edit; invariant filter prints nothing; `attr_*` pair check exits 0 → met.
+
+Bugs: none. The gem commits change `Gemfile.lock` and `Gemfile` only; the two new tests touch no production code.
+Security: none. The audit and Brakeman are clean; image_processing 2 keeps `Vips.block_untrusted` through Active Storage.
+Design: none. Test names match the Proof list; the new tests follow the existing integration and model test helpers.
+
+Findings:
+
+- None open. Untracked `bin/ci` stays out of the branch (dismissed in round 1).
