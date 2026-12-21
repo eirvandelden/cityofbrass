@@ -14,12 +14,12 @@ module Entitybuilder
         validate :validate_encounter_campaign, if: :will_save_change_to_encounter_campaign_id?
       end
 
-      #: () -> untyped
+      #: () -> bool
       def monster_buildable?
         CoreRules::Entity.monster_builder?(core_rules)
       end
 
-      #: () -> untyped
+      #: () -> bool
       def monster_built?
         monster_buildable? && MonsterStats::LEVELS.cover?(monster_level)
       end
@@ -38,7 +38,7 @@ module Entitybuilder
       end
 
       # True while the stored campaign is still one of the resident's own 4e campaigns.
-      #: () -> untyped
+      #: () -> bool
       def encounter_campaign_available?
         encounter_campaign_id.present? && encounter_campaign_options.exists?(id: encounter_campaign_id)
       end

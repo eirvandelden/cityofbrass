@@ -118,7 +118,7 @@ class Resident < ApplicationRecord
     user.status
   end
 
-  #: () -> untyped
+  #: () -> bool
   def unread_messages?
     unread_message_count > 0 ? true : false
   end

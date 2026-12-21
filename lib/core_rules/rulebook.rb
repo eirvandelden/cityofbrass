@@ -9,11 +9,13 @@ module CoreRules
     :license,       #: Hash[String, String]?
     keyword_init: true
   )
-    #: () -> untyped
+    #: () -> bool
     def active? = active == "true"
-    #: () -> untyped
+
+    #: () -> bool
     def stock?  = stock  == "true"
-    #: () -> untyped
+
+    #: () -> bool
     def d20_system? = d20_system == "true"
   end
 end

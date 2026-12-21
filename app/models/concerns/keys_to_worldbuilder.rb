@@ -11,7 +11,7 @@ module KeysToWorldbuilder
     return is_admin
   end
 
-  #: (untyped, untyped) -> untyped
+  #: (untyped, untyped) -> bool
   def can_edit?(current_user, is_admin)
     return false if current_user.nil?
     return true if current_user.id == self.resident.user_id

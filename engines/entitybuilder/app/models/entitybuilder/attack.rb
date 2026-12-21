@@ -53,12 +53,12 @@ module Entitybuilder
       combinations.index_with { |key| power_prefill(stats, *key) }
     end
 
-    #: () -> untyped
+    #: () -> bool
     def recharges_when_bloodied_shown?
       recharges_when_bloodied? && entity.monster_elite?
     end
 
-    #: () -> untyped
+    #: () -> bool
     def usable_at_will_shown?
       usable_at_will? && entity.monster_solo?
     end
@@ -82,7 +82,7 @@ module Entitybuilder
       core_rules_dice(core_rules)
     end
 
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def display_dice?(dice)
       return false if CORE_DICE_MECHANICS.include? dice
       true

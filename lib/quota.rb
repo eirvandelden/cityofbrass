@@ -12,7 +12,7 @@ module Quota
   FREE_USER_RULE_LIMIT = 20
   FREE_USER_IMAGE_LIMIT = 10
 
-  #: (untyped, untyped, untyped) -> untyped
+  #: (untyped, untyped, untyped) -> bool
   def self.over_limit?(user, type, count)
     # GET PURCHASED COUNT HERE
     purchased = 0

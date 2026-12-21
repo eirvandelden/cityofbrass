@@ -1,6 +1,6 @@
 module Entitybuilder
   module AttackPowerHelper
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def monster_powers?(entity)
       entity.monster_built?
     end

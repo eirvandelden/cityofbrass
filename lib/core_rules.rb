@@ -6,7 +6,7 @@ require "core_rules/seeder"
 module CoreRules
   mattr_accessor :rulebooks
 
-  #: (?untyped) -> untyped
+  #: (?untyped) -> Array[Rulebook]
   def self.all(show_all = false)
     config = show_all ? rulebooks : rulebooks.select { |v| v["active"] == "true" }
     config.map do |v|
@@ -22,22 +22,22 @@ module CoreRules
     end
   end
 
-  #: (untyped) -> untyped
+  #: (untyped) -> Rulebook?
   def self.find(slug)
     all(true).detect { |r| r.slug == slug }
   end
 
-  #: (untyped) -> untyped
+  #: (untyped) -> String?
   def self.display_name(slug)
     find(slug)&.name
   end
 
-  #: (untyped) -> untyped
+  #: (untyped) -> bool
   def self.d20_system?(slug)
     rulebooks.any? { |v| v["slug"] == slug && v["d20_system"] == "true" }
   end
 
-  #: (untyped) -> untyped
+  #: (untyped) -> bool
   def self.stock?(slug)
     rulebooks.any? { |v| v["slug"] == slug && v["stock"] == "true" }
   end

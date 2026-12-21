@@ -8,21 +8,21 @@ module CoreRules
       return sheet
     end
 
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def self.use_modifiers?(core_rules)
       rulebook = CoreRules.rulebooks.detect { |v| v['slug'] == core_rules }
       use_modifiers = rulebook['entitybuilder']['use_modifiers'] unless rulebook.blank?
       return use_modifiers == "true" ? true : false
     end
 
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def self.show_core_blocks?(core_rules)
       rulebook = CoreRules.rulebooks.detect { |v| v['slug'] == core_rules }
       show_core_blocks = rulebook['entitybuilder']['show_core_blocks'] unless rulebook.blank?
       return show_core_blocks == "true" ? true : false
     end
 
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def self.monster_builder?(core_rules)
       rulebook = CoreRules.rulebooks.detect { |v| v['slug'] == core_rules }
       return false if rulebook.blank?

@@ -127,12 +127,12 @@ module Entitybuilder
     end
 
     # Overridden by Entity::MonsterBuildable on the entities that can be built.
-    #: () -> untyped
+    #: () -> bool
     def monster_built?
       false
     end
 
-    #: () -> untyped
+    #: () -> bool
     def encounter_campaign_available?
       false
     end
@@ -142,22 +142,22 @@ module Entitybuilder
       nil
     end
 
-    #: () -> untyped
+    #: () -> bool
     def monster_elite?
       monster_group == "Elite"
     end
 
-    #: () -> untyped
+    #: () -> bool
     def monster_solo?
       monster_group == "Solo"
     end
 
-    #: (untyped, except: untyped) -> untyped
+    #: (untyped, except: untyped) -> bool
     def power_marked?(mark, except:)
       attacks.where(mark => true).where.not(id: except.id).exists?
     end
 
-    #: () -> untyped
+    #: () -> bool
     def is_character?
       self.type.include? "Character"
     end
@@ -216,7 +216,7 @@ module Entitybuilder
       where("entitybuilder_entities.core_rules like ?", "%#{core_rules_filter}%")
     end
 
-    #: (untyped, untyped, untyped) -> untyped
+    #: (untyped, untyped, untyped) -> bool
     def clickable?(current_user, admin_signed_in, _type)
       return true if can_edit?(current_user, admin_signed_in, _type)
       return true if _type.include? "Stock"

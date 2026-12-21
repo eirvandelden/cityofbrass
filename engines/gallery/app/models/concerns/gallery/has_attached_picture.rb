@@ -27,7 +27,7 @@ module Gallery
       end
     end
 
-    #: () -> untyped
+    #: () -> bool
     def file_attached?
       file.attached?
     end

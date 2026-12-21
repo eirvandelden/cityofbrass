@@ -3,7 +3,7 @@ require "importer/sources/base"
 module Importer
   module Sources
     class GameMaster5Xml < Base
-      #: (untyped) -> untyped
+      #: (untyped) -> bool
       def detect?(io)
         Detector.new(io).kind != "unsupported"
       end

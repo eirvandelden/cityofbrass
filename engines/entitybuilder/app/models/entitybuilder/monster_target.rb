@@ -45,17 +45,17 @@ module Entitybuilder
       cast(row[field])
     end
 
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def accepts?(value) = !integer || value.to_s.match?(/\A[+-]?\d+\z/)
 
-    #: (untyped, untyped) -> untyped
+    #: (untyped, untyped) -> bool
     def edited?(entity, calculated)
       return true if key == :initiative && row_for(entity)&.bonus.present?
 
       stored(entity) != cast(calculated)
     end
 
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def untouched_template?(entity)
       row = row_for(entity)
       return true unless row

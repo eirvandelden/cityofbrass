@@ -61,7 +61,7 @@ module Worldbuilder
     before_save :mark_for_removal
     after_initialize :default_values
 
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def is_owner?(current_user)
       return true if current_user == self.user
       false

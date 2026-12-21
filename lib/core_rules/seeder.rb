@@ -68,7 +68,7 @@ module CoreRules
       Redcarpet::Markdown.new(Redcarpet::Render::HTML, MARKDOWN_OPTIONS)
     end
 
-    #: (untyped) -> untyped
+    #: (untyped) -> bool
     def html_fragment?(text)
       text.lstrip.start_with?("<")
     end

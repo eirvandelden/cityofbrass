@@ -34,7 +34,7 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  #: (untyped) -> void
+  #: (untyped) -> bool
   def stock_content_available?(core_rules)
     admin_signed_in? || CoreRules.stock?(core_rules)
   end

@@ -8,7 +8,7 @@ module Entitybuilder
         :calculated,  #: (Integer | String)?
         :edited       #: bool
       )
-        #: () -> untyped
+        #: () -> bool
         def needs_manual_revision? = edited
       end
     end

@@ -40,7 +40,7 @@ module Authenticatable
     authenticate(password) || register_failed_attempt
   end
 
-  #: () -> untyped
+  #: () -> bool
   def locked?
     locked_at.present?
   end

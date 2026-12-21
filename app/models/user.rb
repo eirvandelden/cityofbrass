@@ -23,7 +23,7 @@ class User < ApplicationRecord
   validates :status, presence: true
   validates :locale, presence: true, inclusion: { in: %w[en nl it] }
 
-  #: () -> untyped
+  #: () -> bool
   def active?
     return false unless status.present?
     ACTIVE_STATUS.include? status
@@ -40,24 +40,24 @@ class User < ApplicationRecord
     end
   end
 
-  #: () -> untyped
+  #: () -> bool
   def is_free?
     status == "free"
   end
 
-  #: () -> untyped
+  #: () -> bool
   def is_not_free?
     status != "free"
   end
 
-  #: () -> untyped
+  #: () -> bool
   def inactive?
     return true unless status.present?
     return true unless ACTIVE_STATUS.include? status
     false
   end
 
-  #: () -> untyped
+  #: () -> bool
   def has_vip_status?
     return false unless status.present?
     VIP_STATUS.include? status

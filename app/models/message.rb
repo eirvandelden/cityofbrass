@@ -47,7 +47,7 @@ class Message < ApplicationRecord
   end
 
   # Based on if a message has been read by it's recepient returns true or false.
-  #: () -> untyped
+  #: () -> bool
   def read?
     self.read_at.nil? ? false : true
   end

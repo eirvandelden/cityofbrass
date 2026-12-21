@@ -1,7 +1,7 @@
 module Importer
   module Sources
     class Base
-      #: (untyped) -> untyped
+      #: (untyped) -> bool
       def detect?(_io)
         false
       end

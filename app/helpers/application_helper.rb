@@ -1,17 +1,17 @@
 module ApplicationHelper
 
-  #: (untyped) -> untyped
+  #: (untyped) -> String
   def tooltip_helper(tooltip)
     return "<span data-tooltip aria-haspopup='true' class='has-tip question-mark' title=\"#{tooltip}\"><i class='fa fa-question-circle'></i></span>".html_safe
   end
 
-  #: (untyped) -> untyped
+  #: (untyped) -> String
   def name_scrubber(name)
     scrubbed = name.gsub(/[^0-9A-Za-z \-\(\)\[\]\']/, ' ')
     return scrubbed
   end
 
-  #: (untyped, untyped) -> untyped
+  #: (untyped, untyped) -> bool
   def can_add(user, type)
     return false if user.nil?
     return true if type.include?"Resident"
