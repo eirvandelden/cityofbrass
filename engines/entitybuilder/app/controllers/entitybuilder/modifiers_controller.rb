@@ -12,6 +12,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /modifiers
+    #: () -> void
     def index
       respond_to do |format|
         format.html
@@ -20,6 +21,7 @@ module Entitybuilder
     end
 
     # GET /modifiers/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -28,6 +30,7 @@ module Entitybuilder
     end
 
     # GET /modifiers/new
+    #: () -> void
     def new
       @modifier = @modifier_parent_object.modifiers.new
       @modifier.sort_order = @parent_object.modifiers.size
@@ -41,6 +44,7 @@ module Entitybuilder
     end
 
     # GET /modifiers/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -49,6 +53,7 @@ module Entitybuilder
     end
 
     # POST /modifiers
+    #: () -> void
     def create
       @modifier = @modifier_parent_object.modifiers.new(modifier_params)
       @modifier.entity = @parent_object
@@ -67,6 +72,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /modifiers/1
+    #: () -> void
     def update
       respond_to do |format|
         if @modifier.update(modifier_params)
@@ -81,6 +87,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(type_params)
@@ -96,6 +103,7 @@ module Entitybuilder
     end
 
     # DELETE /modifiers/1
+    #: () -> void
     def destroy
       @modifier.destroy
 

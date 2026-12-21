@@ -13,6 +13,7 @@ module Entitybuilder
 
     validates :resident_id, presence: true
 
+    #: () -> untyped
     def icon
       'fa fa-male'
     end

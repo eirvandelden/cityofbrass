@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /movements
+    #: () -> void
     def index
       @movements = @parent_object.movements
 
@@ -20,6 +21,7 @@ module Entitybuilder
     end
 
     # GET /movements/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -28,6 +30,7 @@ module Entitybuilder
     end
 
     # GET /movements/new
+    #: () -> void
     def new
       @movement = @parent_object.movements.new
       @movement.sort_order = @parent_object.movements.size
@@ -40,6 +43,7 @@ module Entitybuilder
     end
 
     # GET /movements/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -48,6 +52,7 @@ module Entitybuilder
     end
 
     # POST /movements
+    #: () -> void
     def create
       @movement = @parent_object.movements.new(movement_params)
 
@@ -65,6 +70,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /movements/1
+    #: () -> void
     def update
       respond_to do |format|
         if @movement.update(movement_params)
@@ -79,6 +85,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -94,6 +101,7 @@ module Entitybuilder
     end
 
     # DELETE /movements/1
+    #: () -> void
     def destroy
       @movement.destroy
 

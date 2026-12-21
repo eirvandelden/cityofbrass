@@ -109,14 +109,17 @@ module Entitybuilder
     before_validation :nil_if_blank
     before_save :mark_for_removal
 
+    #: () -> untyped
     def badge_color
       "##{SecureRandom.hex(3)}"
     end
 
+    #: () -> untyped
     def tag_list
       Array(tags).join(', ')
     end
 
+    #: (untyped) -> untyped
     def tag_list=(names)
       self.tags = names.split(',').map do |n|
         n = n.parameterize.tr('-', ' ').strip
@@ -124,52 +127,63 @@ module Entitybuilder
     end
 
     # Overridden by Entity::MonsterBuildable on the entities that can be built.
+    #: () -> untyped
     def monster_built?
       false
     end
 
+    #: () -> untyped
     def encounter_campaign_available?
       false
     end
 
+    #: () -> untyped
     def monster_stats
       nil
     end
 
+    #: () -> untyped
     def monster_elite?
       monster_group == "Elite"
     end
 
+    #: () -> untyped
     def monster_solo?
       monster_group == "Solo"
     end
 
+    #: (untyped, except: untyped) -> untyped
     def power_marked?(mark, except:)
       attacks.where(mark => true).where.not(id: except.id).exists?
     end
 
+    #: () -> untyped
     def is_character?
       self.type.include? "Character"
     end
 
+    #: () -> untyped
     def title
       title_builder = self.class_levels.first.name.titleize if type.exclude? "Creature" and self.class_levels.any?
       title_builder = 'Commoner' if title_builder.blank? and type.include? "Character"
       title_builder
     end
 
+    #: () -> untyped
     def index_title
       title_builder = CoreRules.display_name(self.core_rules) || self.core_rules.titleize
       title_builder += " - #{title}" if title.present?
       title_builder[0, 50]
     end
 
+    #: () -> untyped
     def profile_title
       descriptors = self.descriptors.where(name: [ 'Alignment', 'Size', 'Race', 'Species', 'Type', 'Classification', 'Ancestry' ]).pluck(:description)
       title_builder = descriptors.join(' ')
       title_builder[0, 50]
     end
 
+    #: () -> untyped
     def badge_title
       return self.resident.name if self.type.include? "Character"
       # return self.profile_title if self.profile_title.present?
@@ -178,26 +192,31 @@ module Entitybuilder
       "NPC" if self.type.include? "Npc"
     end
 
+    #: () -> untyped
     def simple_type
       return "Character" if self.type.include? "Character"
       return "Creature" if self.type.include? "Creature"
       "NPC" if self.type.include? "Npc"
     end
 
+    #: () -> untyped
     def missing_core_skills
       current_skills = skills.pluck(:name)
       skill_list = CoreRules::Entity.core_skills(core_rules).map { |m| m['name'] }
       skill_list.reject { |d| current_skills.include?(d) }
     end
 
+    #: (untyped) -> untyped
     def self.search(search)
       where("entitybuilder_entities.name like ?", "%#{search}%")
     end
 
+    #: (untyped) -> untyped
     def self.core_rules_filter(core_rules_filter)
       where("entitybuilder_entities.core_rules like ?", "%#{core_rules_filter}%")
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def clickable?(current_user, admin_signed_in, _type)
       return true if can_edit?(current_user, admin_signed_in, _type)
       return true if _type.include? "Stock"

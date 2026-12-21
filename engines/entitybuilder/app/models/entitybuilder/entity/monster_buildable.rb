@@ -14,14 +14,17 @@ module Entitybuilder
         validate :validate_encounter_campaign, if: :will_save_change_to_encounter_campaign_id?
       end
 
+      #: () -> untyped
       def monster_buildable?
         CoreRules::Entity.monster_builder?(core_rules)
       end
 
+      #: () -> untyped
       def monster_built?
         monster_buildable? && MonsterStats::LEVELS.cover?(monster_level)
       end
 
+      #: () -> untyped
       def monster_stats
         return unless monster_built?
 
@@ -29,15 +32,18 @@ module Entitybuilder
                          defense_bonuses: monster_defense_bonuses)
       end
 
+      #: () -> untyped
       def encounter_campaign_options
         resident.campaigns.where(core_rules: ENCOUNTER_RULES).order(:name)
       end
 
       # True while the stored campaign is still one of the resident's own 4e campaigns.
+      #: () -> untyped
       def encounter_campaign_available?
         encounter_campaign_id.present? && encounter_campaign_options.exists?(id: encounter_campaign_id)
       end
 
+      #: () -> untyped
       def encounter_difficulty
         campaign = saved_encounter_campaign
         return unless monster_built? && campaign
@@ -46,6 +52,7 @@ module Entitybuilder
                                 party_levels: party_levels(campaign))
       end
 
+      #: (untyped) -> untyped
       def rebuild_monster(attributes)
         previous = previous_monster_stats
         transaction do
@@ -56,6 +63,7 @@ module Entitybuilder
         end
       end
 
+      #: () -> untyped
       def monster_values
         stats = monster_stats
         return {} unless stats
@@ -63,12 +71,14 @@ module Entitybuilder
         MonsterTarget.all.to_h { |target| [ target.key, monster_value(target, target.calculated(stats)) ] }
       end
 
+      #: (untyped) -> untyped
       def reset_monster_value(key)
         target = MonsterTarget.fetch(key)
         target.write(self, target.calculated(monster_stats))
       end
 
       # Writes the changed values, or none when one of them is refused.
+      #: (untyped) -> untyped
       def store_monster_values(values)
         changes = changed_monster_values(values)
         refused = changes.reject { |target, value| target.accepts?(value) }.keys
@@ -78,12 +88,14 @@ module Entitybuilder
         write_monster_values(changes)
       end
 
+      #: () -> untyped
       def extra_action?
         return false unless MonsterStats::PICKING_GROUPS.include?(monster_group)
 
         monster_extra_action.nil? ? monster_group == "Solo" : monster_extra_action
       end
 
+      #: () -> untyped
       def extra_action_label
         case monster_group
         when "Solo" then I18n.t("entitybuilder.monster_builder.extra_action.solo")

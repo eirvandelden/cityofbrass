@@ -44,6 +44,7 @@ module Entitybuilder
     before_validation :nil_if_blank
 
     # Attack bonus and damage per [usage, multi_target, usable_at_will], from the monster's business card numbers.
+    #: () -> untyped
     def power_prefill_options
       stats = entity.monster_stats
       return {} unless stats
@@ -52,14 +53,17 @@ module Entitybuilder
       combinations.index_with { |key| power_prefill(stats, *key) }
     end
 
+    #: () -> untyped
     def recharges_when_bloodied_shown?
       recharges_when_bloodied? && entity.monster_elite?
     end
 
+    #: () -> untyped
     def usable_at_will_shown?
       usable_at_will? && entity.monster_solo?
     end
 
+    #: (untyped, untyped) -> untyped
     def has_details(ability_scores, modifiers)
       return true if attack_range.present?
       return true if damage_type.present?
@@ -72,16 +76,19 @@ module Entitybuilder
       false
     end
 
+    #: (untyped) -> untyped
     def game_dice(core_rules)
       return self.attack_dice if self.attack_dice?
       core_rules_dice(core_rules)
     end
 
+    #: (untyped) -> untyped
     def display_dice?(dice)
       return false if CORE_DICE_MECHANICS.include? dice
       true
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def calculated_attack_bonus(ability_scores, all_modifiers, all_base_values)
       if attack_bonus.present?
           bonus_placeholder = attack_bonus
@@ -119,6 +126,7 @@ module Entitybuilder
       bonus_placeholder
     end
 
+    #: (untyped, untyped) -> untyped
     def calculated_damage_bonus(ability_scores, all_modifiers)
       if damage_bonus.present?
           bonus_placeholder = damage_bonus
@@ -150,6 +158,7 @@ module Entitybuilder
       bonus_placeholder
     end
 
+    #: (untyped, untyped) -> untyped
     def calculated_critical_damage_bonus(ability_scores, all_modifiers)
       if critical_damage_bonus.present?
           bonus_placeholder = critical_damage_bonus
@@ -174,6 +183,7 @@ module Entitybuilder
       bonus_placeholder
     end
 
+    #: (untyped, untyped) -> untyped
     def calculated_special_damage_bonus(ability_scores, all_modifiers)
       if special_damage_bonus.present?
           bonus_placeholder = special_damage_bonus

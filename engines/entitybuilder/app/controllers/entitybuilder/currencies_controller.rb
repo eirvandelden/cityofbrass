@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /currencies
+    #: () -> void
     def index
       @currencies = @parent_object.currencies
 
@@ -20,6 +21,7 @@ module Entitybuilder
     end
 
     # GET /currencies/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -28,6 +30,7 @@ module Entitybuilder
     end
 
     # GET /currencies/new
+    #: () -> void
     def new
       @currency = @parent_object.currencies.new
       @currency.sort_order = @parent_object.currencies.size
@@ -40,6 +43,7 @@ module Entitybuilder
     end
 
     # GET /currencies/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -47,6 +51,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def edit_sheet
       respond_to do |format|
           format.html
@@ -55,6 +60,7 @@ module Entitybuilder
     end
 
     # POST /currencies
+    #: () -> void
     def create
       @currency = @parent_object.currencies.new(currency_params)
 
@@ -72,6 +78,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /currencies/1
+    #: () -> void
     def update
       respond_to do |format|
         if @currency.update(currency_params)
@@ -86,6 +93,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_sheet
       @clickable = @parent_object.can_edit?(current_user, admin_signed_in?, @parent_type)
 
@@ -100,6 +108,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_card
       @clickable = @parent_object.can_edit?(current_user, admin_signed_in?, @parent_type)
 
@@ -112,6 +121,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -127,6 +137,7 @@ module Entitybuilder
     end
 
     # DELETE /currencies/1
+    #: () -> void
     def destroy
       @currency.destroy
 

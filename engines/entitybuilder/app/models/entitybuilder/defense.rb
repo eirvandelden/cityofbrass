@@ -10,6 +10,7 @@ module Entitybuilder
     validates :misc_modifier, numericality: { only_integer: true, greater_than: -1000000, less_than: 1000000 }, allow_nil: true
     validates :dice, length: { maximum: 255 }
 
+    #: (untyped, untyped, untyped) -> untyped
     def calculated_bonus(ability_scores, all_modifiers, all_base_values)
       if self.bonus.present?
           return self.bonus
@@ -36,6 +37,7 @@ module Entitybuilder
       end
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def cmd_bonus(ability_scores, all_modifiers, all_base_values)
       bonus_placeholder = 0
 

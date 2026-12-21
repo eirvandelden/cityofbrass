@@ -12,18 +12,22 @@ module Entitybuilder
 
     after_destroy :destroy_rule
 
+    #: () -> untyped
     def name
       rule.name
     end
 
+    #: () -> untyped
     def rule_type
       rule.rule_type
     end
 
+    #: (untyped) -> untyped
     def self.core_rules_filter(core_rules_filter)
       where("rulebuilder_rules.core_rules like ?", "%#{core_rules_filter}%")
     end
 
+    #: (untyped) -> untyped
     def self.rule_type_filter(rule_type_filter)
       where("rulebuilder_rules.rule_type like ?", "%#{rule_type_filter}%")
     end

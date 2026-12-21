@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /class_levels
+    #: () -> void
     def index
       @class_levels = @parent_object.class_levels
       respond_to do |format|
@@ -19,6 +20,7 @@ module Entitybuilder
     end
 
     # GET /class_levels/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -27,6 +29,7 @@ module Entitybuilder
     end
 
     # GET /class_levels/new
+    #: () -> void
     def new
       @class_level = @parent_object.class_levels.new
       @class_level.sort_order = @parent_object.class_levels.size
@@ -39,6 +42,7 @@ module Entitybuilder
     end
 
     # GET /class_levels/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -47,6 +51,7 @@ module Entitybuilder
     end
 
     # POST /class_levels
+    #: () -> void
     def create
       @class_level = @parent_object.class_levels.new(class_level_params)
       respond_to do |format|
@@ -63,6 +68,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /class_levels/1
+    #: () -> void
     def update
       respond_to do |format|
         if @class_level.update(class_level_params)
@@ -77,6 +83,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -92,6 +99,7 @@ module Entitybuilder
     end
 
     # DELETE /class_levels/1
+    #: () -> void
     def destroy
       @class_level.destroy
 

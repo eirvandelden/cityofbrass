@@ -1,6 +1,7 @@
 module Entitybuilder
   module AttackCardHelper
 
+    #: (untyped, untyped, untyped, untyped, untyped) -> untyped
     def attack_display_card(core_rules, attack, ability_scores, all_modifiers, all_base_values)
       begin
         # get all of the calculated bonuses
@@ -48,14 +49,17 @@ module Entitybuilder
       end
     end
 
+    #: (untyped, untyped, untyped, untyped) -> untyped
     def format_attack_card(name, dice, bonus, display)
       return "<strong>#{name}</strong> #{format_attack_roller(name, dice, bonus, display)}"
     end
 
+    #: (untyped) -> untyped
     def format_damage_card(damage)
       return (damage.size > 0) ? " (#{damage.join(" / ")})" : ""
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def format_critical_card(name, dice, bonus)
       if dice.present?
         critical = (dice.present? || bonus.present?) ? " [<span class='color-c5'>Critical</span> #{format_damage_roller("#{name} [crit-dmg]", dice, bonus)}]" : ""
@@ -66,6 +70,7 @@ module Entitybuilder
       return critical
     end
 
+    #: (untyped, untyped, untyped, untyped) -> untyped
     def format_special_card(name, dice, bonus, special_name)
       if dice.present?
         special = ((special_name.present? and special_name != "Special") || dice.present? || bonus.present?) ?  " [<span class='color-c5'>#{special_name}</span> #{format_damage_roller("#{name} #{special_name}", dice, bonus)}]" : ""
@@ -76,6 +81,7 @@ module Entitybuilder
       return special
     end
 
+    #: (untyped, untyped, untyped, untyped) -> untyped
     def format_attack_roller(name, dice, bonus, display)
       bonus = bonus.present? ? "#{bonus}" : "+0"
       roll = "#{dice}#{bonus}"
@@ -87,6 +93,7 @@ module Entitybuilder
       end
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def format_damage_roller(name, dice, bonus)
       bonus = bonus.present? ? "#{bonus}" : "+0"
       roll = "#{dice}#{bonus}"

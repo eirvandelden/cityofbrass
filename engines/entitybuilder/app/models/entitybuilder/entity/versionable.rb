@@ -28,10 +28,12 @@ module Entitybuilder
         validates :version_label, length: { maximum: 64 }
       end
 
+      #: (untyped, untyped) -> untyped
       def parent_visible_to(current_user, is_admin)
         parent if parent&.can_show?(current_user, is_admin, parent.type.demodulize)
       end
 
+      #: (untyped, untyped) -> untyped
       def versions_visible_to(current_user, is_admin)
         versions
           .select { |version| version.can_show?(current_user, is_admin, version.type.demodulize) }

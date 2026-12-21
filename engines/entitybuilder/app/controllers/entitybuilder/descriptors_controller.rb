@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /descriptors
+    #: () -> void
     def index
       @descriptors = @parent_object.descriptors
 
@@ -20,6 +21,7 @@ module Entitybuilder
     end
 
     # GET /descriptors/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -28,6 +30,7 @@ module Entitybuilder
     end
 
     # GET /descriptors/new
+    #: () -> void
     def new
       @descriptor = @parent_object.descriptors.new
       @descriptor.sort_order = @parent_object.descriptors.size
@@ -40,6 +43,7 @@ module Entitybuilder
     end
 
     # GET /descriptors/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -48,6 +52,7 @@ module Entitybuilder
     end
 
     # POST /descriptors
+    #: () -> void
     def create
       @descriptor = @parent_object.descriptors.new(descriptor_params)
 
@@ -65,6 +70,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /descriptors/1
+    #: () -> void
     def update
       respond_to do |format|
         if @descriptor.update(descriptor_params)
@@ -79,6 +85,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -94,6 +101,7 @@ module Entitybuilder
     end
 
     # DELETE /descriptors/1
+    #: () -> void
     def destroy
       @descriptor.destroy
 

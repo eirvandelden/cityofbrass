@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /caster_levels
+    #: () -> void
     def index
       @caster_levels = @parent_object.caster_levels
       respond_to do |format|
@@ -19,6 +20,7 @@ module Entitybuilder
     end
 
     # GET /caster_levels/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -27,6 +29,7 @@ module Entitybuilder
     end
 
     # GET /caster_levels/new
+    #: () -> void
     def new
       @caster_level = @parent_object.caster_levels.new
       @caster_level.sort_order = @parent_object.caster_levels.size
@@ -39,6 +42,7 @@ module Entitybuilder
     end
 
     # GET /caster_levels/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -47,6 +51,7 @@ module Entitybuilder
     end
 
     # POST /caster_levels
+    #: () -> void
     def create
       @caster_level = @parent_object.caster_levels.new(caster_level_params)
       respond_to do |format|
@@ -63,6 +68,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /caster_levels/1
+    #: () -> void
     def update
       respond_to do |format|
         if @caster_level.update(caster_level_params)
@@ -77,6 +83,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -92,6 +99,7 @@ module Entitybuilder
     end
 
     # DELETE /caster_levels/1
+    #: () -> void
     def destroy
       @caster_level.destroy
 

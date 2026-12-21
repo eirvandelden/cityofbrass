@@ -11,6 +11,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /skills
+    #: () -> void
     def index
       @skills = @parent_object.skills
 
@@ -21,6 +22,7 @@ module Entitybuilder
     end
 
     # GET /skills/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -30,6 +32,7 @@ module Entitybuilder
     end
 
     # GET /skills/new
+    #: () -> void
     def new
       @skill = @parent_object.skills.new
       @skill.sort_order = @parent_object.skills.size
@@ -41,6 +44,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def new_core_skill
       @skill = @parent_object.skills.new
       @skill.sort_order = @parent_object.skills.size
@@ -53,6 +57,7 @@ module Entitybuilder
     end
 
     # GET /skills/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -61,6 +66,7 @@ module Entitybuilder
     end
 
     # POST /skills
+    #: () -> void
     def create
       @skill = @parent_object.skills.new(skill_params)
       respond_to do |format|
@@ -76,6 +82,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def create_core_skill
 
       @skill = @parent_object.skills.new(skill_params)
@@ -101,6 +108,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /skills/1
+    #: () -> void
     def update
       respond_to do |format|
         if @skill.update(skill_params)
@@ -115,6 +123,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -130,6 +139,7 @@ module Entitybuilder
     end
 
     # DELETE /skills/1
+    #: () -> void
     def destroy
       @skill.destroy
 

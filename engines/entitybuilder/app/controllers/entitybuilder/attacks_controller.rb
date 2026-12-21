@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /attacks
+    #: () -> void
     def index
       @attacks = @parent_object.attacks
 
@@ -20,6 +21,7 @@ module Entitybuilder
     end
 
     # GET /attacks/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -28,6 +30,7 @@ module Entitybuilder
     end
 
     # GET /attacks/new
+    #: () -> void
     def new
       @attack = @parent_object.attacks.new
       @attack.sort_order = @parent_object.attacks.size
@@ -40,6 +43,7 @@ module Entitybuilder
     end
 
     # GET /attacks/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -48,6 +52,7 @@ module Entitybuilder
     end
 
     # POST /attacks
+    #: () -> void
     def create
       @attack = @parent_object.attacks.new(attack_params)
 
@@ -65,6 +70,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /attacks/1
+    #: () -> void
     def update
       respond_to do |format|
         if @attack.update(attack_params)
@@ -79,6 +85,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -94,6 +101,7 @@ module Entitybuilder
     end
 
     # DELETE /attacks/1
+    #: () -> void
     def destroy
       @attack.destroy
 

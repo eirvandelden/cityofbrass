@@ -11,6 +11,7 @@ module Entitybuilder
     validates :level, numericality: { only_integer: true, greater_than: -1000, less_than: 1000 }, allow_nil: true
     validates :detail, length: { maximum: 40 }
 
+    #: () -> untyped
     def name
       return spell.name
     end

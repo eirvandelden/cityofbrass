@@ -13,10 +13,12 @@ module Entitybuilder
     validates :ability_score, length: { maximum: 255 }
     validates :save_dc, numericality: { only_integer: true, greater_than: -1000, less_than: 1000 }, allow_nil: true
 
+    #: () -> untyped
     def total_per_day
       return self.per_day.to_i + self.bonus_per_day.to_i
     end
 
+    #: (untyped, untyped) -> untyped
     def calculated_dc(ability_scores, all_base_values)
       if self.save_dc.present?
           return self.save_dc

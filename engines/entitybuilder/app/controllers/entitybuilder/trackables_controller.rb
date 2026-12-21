@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /trackables
+    #: () -> void
     def index
       @trackables = @parent_object.trackables
 
@@ -20,6 +21,7 @@ module Entitybuilder
     end
 
     # GET /trackables/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -29,6 +31,7 @@ module Entitybuilder
     end
 
     # GET /trackables/new
+    #: () -> void
     def new
       @trackable = @parent_object.trackables.new
       @trackable.sort_order = @parent_object.trackables.size
@@ -41,6 +44,7 @@ module Entitybuilder
     end
 
     # GET /trackables/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -48,6 +52,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def edit_sheet
       respond_to do |format|
           format.html
@@ -56,6 +61,7 @@ module Entitybuilder
     end
 
     # POST /trackables
+    #: () -> void
     def create
       @trackable = @parent_object.trackables.new(trackable_params)
 
@@ -73,6 +79,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /trackables/1
+    #: () -> void
     def update
       respond_to do |format|
         if @trackable.update(trackable_params)
@@ -87,6 +94,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_sheet
       @clickable = @parent_object.can_edit?(current_user, admin_signed_in?, @parent_type)
 
@@ -102,6 +110,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_card
       @clickable = @parent_object.can_edit?(current_user, admin_signed_in?, @parent_type)
 
@@ -115,6 +124,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -130,6 +140,7 @@ module Entitybuilder
     end
 
     # DELETE /trackables/1
+    #: () -> void
     def destroy
       @trackable.destroy
 
