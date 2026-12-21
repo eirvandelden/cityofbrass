@@ -17,11 +17,13 @@ module Gallery
 
     # Finds the image with this id only when its image type belongs to the collection segment.
     # Takes the collection segment (String) and the image id (String); returns a Gallery::Image or nil.
+    #: (untyped, untyped) -> untyped
     def self.find_in_collection(collection, id)
       type = ATTACHMENT_SEGMENTS[collection]
       find_by(type:, id:) if type
     end
 
+    #: (untyped) -> untyped
     def self.format_byte_size(bytes)
       size = bytes.to_f
       return "#{(size / 1_000_000).round(1)} MB" if size >= 1_000_000

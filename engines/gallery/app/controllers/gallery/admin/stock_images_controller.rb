@@ -10,12 +10,14 @@ module Gallery
       before_action :set_images,          only: [ :index ]
       before_action :set_pkr,             only: [ :pkr ]
 
+      #: () -> void
       def new
         @image = klass.new
         # Note: deliberately does NOT call super, since ImagesController#new sets resident_id
         # which would fail for admin who has no resident. Also gallery_images has no privacy column.
       end
 
+      #: () -> void
       def create
         @image = klass.new(image_params)
 
@@ -26,6 +28,7 @@ module Gallery
         end
       end
 
+      #: () -> void
       def update
         if @image.update(image_params)
           redirect_to edit_admin_stock_image_path(@image), notice: 'Image was successfully updated.'
@@ -34,6 +37,7 @@ module Gallery
         end
       end
 
+      #: () -> void
       def destroy
         @image.destroy
         redirect_to admin_stock_images_path, notice: 'Image was successfully deleted.'

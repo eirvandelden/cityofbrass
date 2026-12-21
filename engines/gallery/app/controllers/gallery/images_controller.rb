@@ -4,6 +4,7 @@ module Gallery
   class ImagesController < ApplicationController
 
     # GET /images
+    #: () -> void
     def index
 
 
@@ -18,14 +19,17 @@ module Gallery
     end
 
     # GET /images/1
+    #: () -> void
     def show
     end
 
     # GET /mine
+    #: () -> void
     def pkr
     end
 
     # GET /mine
+    #: () -> void
     def swoosh
       respond_to do |format|
         format.html { head :ok }
@@ -34,16 +38,19 @@ module Gallery
     end
 
     # GET /images/new
+    #: () -> void
     def new
       @image = klass.new
       @image.resident_id = current_user.resident.id
     end
 
     # GET /images/1/edit
+    #: () -> void
     def edit
     end
 
     # POST /images
+    #: () -> void
     def create
       @image = klass.new (image_params)
       @image.resident_id = current_user.resident.id
@@ -56,6 +63,7 @@ module Gallery
     end
 
     # PATCH/PUT /images/1
+    #: () -> void
     def update
       if @image.update(image_params)
         redirect_to @image, notice: 'Image was successfully updated.'
@@ -65,6 +73,7 @@ module Gallery
     end
 
     # DELETE /images/1
+    #: () -> void
     def destroy
       @image.destroy
       redirect_to polymorphic_path(@type.tableize) , notice: 'Image was successfully deleted.'
