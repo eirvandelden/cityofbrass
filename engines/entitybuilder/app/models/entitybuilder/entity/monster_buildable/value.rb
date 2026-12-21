@@ -2,7 +2,7 @@ module Entitybuilder
   class Entity
     module MonsterBuildable
       # One builder number as the builder page shows it: stored, calculated, and whether they differ.
-      Value = Data.define(:target, :stored, :calculated, :edited) do
+      class Value < Data.define(:target, :stored, :calculated, :edited)
         def needs_manual_revision? = edited
       end
     end
