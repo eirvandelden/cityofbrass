@@ -17,6 +17,7 @@ module Worldbuilder
     before_action :check_quota,           only: [:new, :create]
 
     # GET /districts
+    #: () -> void
     def index
       privacy = ['Public']
       privacy << 'Residents' if user_signed_in?
@@ -24,30 +25,36 @@ module Worldbuilder
     end
 
     # GET /districts/1
+    #: () -> void
     def show
     end
 
     # GET /districts/1
+    #: () -> void
     def campaign
     end
 
     # GET /districts/new
+    #: () -> void
     def new
       @district = current_user.resident.districts.build
       @district.build_gallery_image_join if @district.gallery_image_join.nil?
     end
 
     # GET /districts/1/edit
+    #: () -> void
     def edit
       @district.build_gallery_image_join if @district.gallery_image_join.nil?
       @district.build_menu_item_join if @district.menu_item_join.nil?
     end
 
     # GET /districts/1/:options
+    #: () -> void
     def options
     end
 
     # POST /districts
+    #: () -> void
     def create
       @district = current_user.resident.districts.new(district_params)
       @district.build_gallery_image_join if @district.gallery_image_join.nil?
@@ -63,6 +70,7 @@ module Worldbuilder
     end
 
     # PATCH/PUT /districts/1
+    #: () -> void
     def update
       respond_to do |format|
         if @district.update(district_params)
@@ -76,6 +84,7 @@ module Worldbuilder
     end
 
     # DELETE /districts/1
+    #: () -> void
     def destroy
       @district.destroy
       respond_to do |format|

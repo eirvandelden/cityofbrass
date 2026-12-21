@@ -1,11 +1,13 @@
 module Worldbuilder
   module DistrictsHelper
 
+    #: () -> untyped
     def child_options_district
       child_options = [
       ]
     end
 
+    #: () -> untyped
     def feature_special_options_district
       special_options = [
         'Created',
@@ -14,6 +16,7 @@ module Worldbuilder
       ]
     end
 
+    #: (untyped) -> untyped
     def wb_district_mockup(district)
 
       menu_item_ids = []
@@ -51,6 +54,7 @@ module Worldbuilder
 
     end
 
+    #: () -> untyped
     def wb_menu_item_mockup_records
       options = [
         {item_label: 'Atlas', item_link: '/pages/atlas'},
@@ -59,6 +63,7 @@ module Worldbuilder
       ]
     end
 
+    #: () -> untyped
     def wb_page_mockup_records
       options = [
         {

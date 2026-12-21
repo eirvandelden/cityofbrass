@@ -59,16 +59,19 @@ module Worldbuilder
     before_validation :nil_if_blank
     before_save :mark_for_removal
 
+    #: () -> untyped
     def tag_list
       Array(tags).join(', ')
     end
 
+    #: (untyped) -> untyped
     def tag_list=(names)
       self.tags = names.split(',').map do |n|
         n = n.parameterize.tr('-', ' ').strip
       end.uniq.sort
     end
 
+    #: (untyped) -> untyped
     def self.search(search)
       where("worldbuilder_pages.name like ?", "%#{search}%")
     end
