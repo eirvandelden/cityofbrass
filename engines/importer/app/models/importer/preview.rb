@@ -21,6 +21,7 @@ module Importer
     validate :valid_status
     validate :resident_required_for_resident_content
 
+    #: (untyped) -> untyped
     def add_uploads(files)
       uploads = Array(files).compact
       return missing_uploads unless uploads.any?

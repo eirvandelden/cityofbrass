@@ -8,17 +8,20 @@ module Importer
       # Parses a Game Master 5 / FightClub5 XML file into plain record hashes
       # (one per compendium entity, campaign, or character) for the importer.
       class Document
+        #: (untyped) -> void
         def initialize(path)
           File.open(path) do |file|
             @document = Nokogiri::XML(file) { |config| config.strict.noblanks }
           end
         end
 
+        #: () -> untyped
         def compendium_records
           monster_records + item_records + container_records + item_template_records +
             spell_records + rule_records + class_records + subclass_records
         end
 
+        #: () -> untyped
         def campaign_record
           node = campaign_node
           return {} if node.blank?
@@ -37,6 +40,7 @@ module Importer
           }
         end
 
+        #: () -> untyped
         def character_records
           character_pc_nodes.map { |pc| character_record(pc) } +
             character_npc_nodes.map { |npc| npc_record(npc) }

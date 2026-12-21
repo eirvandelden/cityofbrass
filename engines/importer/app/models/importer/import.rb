@@ -24,6 +24,7 @@ module Importer
     validate :valid_status
     validate :resident_required_for_resident_content
 
+    #: () -> untyped
     def source_file_rows
       source_files.map do |file|
         {
