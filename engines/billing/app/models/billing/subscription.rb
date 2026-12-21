@@ -9,6 +9,7 @@ module Billing
     validates :user_id, presence: true
     validates :stripe_subscription_token, presence: true, uniqueness: true
 
+    #: (untyped, untyped, untyped) -> untyped
     def create_subscription(customer, token, coupon)
       begin
         if coupon.present?
@@ -64,6 +65,7 @@ module Billing
     end
 =end
 
+    #: (untyped, untyped) -> untyped
     def change_source(customer, token)
       begin
         source = customer.sources.create(source: token)
@@ -81,6 +83,7 @@ module Billing
       end
     end
 
+    #: (untyped) -> untyped
     def cancel_subscription(customer)
       begin
         stripe_subscription = customer.subscriptions.retrieve(self.stripe_subscription_token).delete(:at_period_end => true)
@@ -95,6 +98,7 @@ module Billing
       end
     end
 
+    #: (untyped) -> untyped
     def reactivate_subscription(customer)
       begin
         stripe_subscription = customer.subscriptions.retrieve(self.stripe_subscription_token)
@@ -110,6 +114,7 @@ module Billing
       end
     end
 
+    #: () -> untyped
     def delete_subscription
       begin
         unless self.user.has_vip_status?
@@ -122,6 +127,7 @@ module Billing
       end
     end
 
+    #: (untyped) -> untyped
     def stripe_subscription(customer)
       begin
         stripe_subscription = customer.subscriptions.retrieve(self.stripe_subscription_token)
@@ -136,6 +142,7 @@ module Billing
       end
     end
 
+    #: (untyped) -> untyped
     def stripe_source(customer)
       begin
         source = customer.sources.retrieve(customer.default_source)
@@ -150,6 +157,7 @@ module Billing
       end
     end
 
+    #: (untyped) -> untyped
     def stripe_invoices(customer)
       begin
         Stripe::Invoice.all(
@@ -163,6 +171,7 @@ module Billing
       end
     end
 
+    #: (untyped) -> untyped
     def stripe_invoice(invoice)
       begin
         Stripe::Invoice.retrieve(invoice)
