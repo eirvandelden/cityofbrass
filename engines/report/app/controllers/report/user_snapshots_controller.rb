@@ -4,6 +4,7 @@ module Report
   class UserSnapshotsController < ApplicationController
 
     # GET /user_snapshots
+    #: () -> void
     def index
       @user_counts = User.find_by_sql("SELECT status, count(*) as total FROM users WHERE status in ('active', 'free') GROUP BY status ORDER BY status")
       @other_counts = User.find_by_sql("SELECT status, count(*) as total FROM users WHERE status not in ('active', 'free') GROUP BY status ORDER BY status")

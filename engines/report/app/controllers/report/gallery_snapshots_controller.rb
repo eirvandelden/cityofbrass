@@ -4,6 +4,7 @@ module Report
   class GallerySnapshotsController < ApplicationController
 
     # GET /gallery_snapshots
+    #: () -> void
     def index
       #@gallery_snapshots = GallerySnapshot.all
     end

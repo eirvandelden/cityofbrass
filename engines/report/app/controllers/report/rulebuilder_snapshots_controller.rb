@@ -4,6 +4,7 @@ module Report
   class RulebuilderSnapshotsController < ApplicationController
 
     # GET /entity_snapshots
+    #: () -> void
     def index
 
       @paid_counts = User.find_by_sql("

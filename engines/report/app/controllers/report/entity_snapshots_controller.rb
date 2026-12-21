@@ -4,6 +4,7 @@ module Report
   class EntitySnapshotsController < ApplicationController
 
     # GET /entity_snapshots
+    #: () -> void
     def index
 
       @paid_counts = Entitybuilder::Entity.find_by_sql("
