@@ -22,6 +22,7 @@ module Campaignmanager
 
     # GET /campaigns
     # GET /campaigns.js
+    #: () -> void
     def index
       respond_to do |format|
         format.html
@@ -31,6 +32,7 @@ module Campaignmanager
 
     # GET /campaigns/1
     # GET /campaigns/1.json
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -40,6 +42,7 @@ module Campaignmanager
 
     # GET /campaigns/1
     # GET /campaigns/1.json
+    #: () -> void
     def characters
       respond_to do |format|
         format.html
@@ -48,6 +51,7 @@ module Campaignmanager
 
     # GET /campaigns/1
     # GET /campaigns/1.json
+    #: () -> void
     def notables
       respond_to do |format|
         format.html
@@ -55,6 +59,7 @@ module Campaignmanager
     end
 
     # GET /campaigns/new
+    #: () -> void
     def new
       @campaign = Campaign.new
       @campaign.resident_id = current_user.resident.id
@@ -62,16 +67,19 @@ module Campaignmanager
     end
 
     # GET /campaigns/1/:edit
+    #: () -> void
     def edit
       @campaign.build_gallery_image_join if @campaign.gallery_image_join.nil?
     end
 
     # GET /campaigns/1/:options
+    #: () -> void
     def options
     end
 
     # POST /campaigns
     # POST /campaigns.json
+    #: () -> void
     def create
       @campaign = Campaign.new(campaign_params)
       @campaign.resident_id = current_user.resident.id
@@ -89,6 +97,7 @@ module Campaignmanager
 
     # PATCH/PUT /campaigns/1
     # PATCH/PUT /campaigns/1.json
+    #: () -> void
     def update
       respond_to do |format|
         if @campaign.update(campaign_params)
@@ -106,6 +115,7 @@ module Campaignmanager
 
     # DELETE /campaigns/1
     # DELETE /campaigns/1.json
+    #: () -> void
     def destroy
       @campaign.destroy
       respond_to do |format|

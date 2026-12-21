@@ -1,5 +1,6 @@
 module Campaignmanager
   module SectionsHelper
+    #: () -> untyped
     def cm_section_text_style_options
       section_options = [
         ['Paragraph', 'paragraph'],
@@ -9,6 +10,7 @@ module Campaignmanager
       ]
     end
 
+    #: () -> untyped
     def cm_section_list_style_options
       section_options = [
         ['Blocks', 'blocks'],

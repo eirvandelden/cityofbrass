@@ -10,17 +10,20 @@ module Campaignmanager
     before_action :set_player, only: [:show, :edit, :update, :destroy]
 
     # GET /players
+    #: () -> void
     def index
       @players = @campaign.players.includes([:affiliate_user]).page(params[:page])
     end
 
     # GET /players/new
+    #: () -> void
     def new
       @player = @campaign.players.new
       @aff_list = @campaign.resident.affiliations.where("status = 'accepted'").collect {|a| [a.affiliate.name, a.id]}.sort
     end
 
     # POST /players
+    #: () -> void
     def create
       @player = @campaign.players.new(player_params)
       @aff_list = @campaign.resident.affiliations.where("status = 'accepted'").collect {|a| [a.affiliate.name, a.id]}.sort
@@ -35,6 +38,7 @@ module Campaignmanager
     end
 
     # DELETE /players/1
+    #: () -> void
     def destroy
       @player.destroy
     end

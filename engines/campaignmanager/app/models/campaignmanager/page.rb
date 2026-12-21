@@ -61,6 +61,7 @@ module Campaignmanager
     before_save :mark_for_removal
     before_destroy :destroy_menu_item
 
+    #: () -> untyped
     def icon
       'icon-docs'
     end

@@ -1,5 +1,6 @@
 module Campaignmanager
   module ApplicationHelper
+    #: () -> untyped
     def cm_record_types
       options = [
         ['Adventure Logs', 'Campaignmanager::AdventureLog'],
