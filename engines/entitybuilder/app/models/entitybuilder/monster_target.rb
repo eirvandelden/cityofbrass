@@ -1,6 +1,13 @@
 module Entitybuilder
   # One number the monster builder writes into an existing child row of the entity.
-  class MonsterTarget < Data.define(:key, :association, :row_name, :field, :value_method, :integer)
+  class MonsterTarget < Data.define(
+    :key,           #: Symbol
+    :association,   #: Symbol
+    :row_name,      #: String
+    :field,         #: Symbol
+    :value_method,  #: Symbol
+    :integer        #: bool
+  )
     FIRST_ROWS = %i[armor_class hit_points].freeze
     TEMPLATE_FIELDS = {
       defenses: %w[base bonus misc_modifier ability_score], movements: %w[base bonus misc_modifier ability_score],
@@ -21,12 +28,16 @@ module Entitybuilder
     ].freeze
     TARGETS = ROWS.map { |row| new(*row) }.index_by(&:key).freeze
 
+    #: () -> untyped
     def self.all = TARGETS.values
 
+    #: (untyped) -> untyped
     def self.fetch(key) = TARGETS.fetch(key.to_sym)
 
+    #: (untyped) -> untyped
     def calculated(stats) = cast(stats.public_send(value_method))
 
+    #: (untyped) -> untyped
     def stored(entity)
       row = row_for(entity)
       return missing_value unless row
@@ -34,14 +45,17 @@ module Entitybuilder
       cast(row[field])
     end
 
+    #: (untyped) -> untyped
     def accepts?(value) = !integer || value.to_s.match?(/\A[+-]?\d+\z/)
 
+    #: (untyped, untyped) -> untyped
     def edited?(entity, calculated)
       return true if key == :initiative && row_for(entity)&.bonus.present?
 
       stored(entity) != cast(calculated)
     end
 
+    #: (untyped) -> untyped
     def untouched_template?(entity)
       row = row_for(entity)
       return true unless row
@@ -50,6 +64,7 @@ module Entitybuilder
       template.present? && TEMPLATE_FIELDS[association].all? { |name| row[name].to_s == template[name].to_s }
     end
 
+    #: (untyped, untyped) -> untyped
     def write(entity, value)
       value = cast(value)
       return remove_row(entity) if key == :saving_throws && value.to_i.zero?
