@@ -1,10 +1,12 @@
 class AccountController < ApplicationController
   before_action :authenticate_user!
 
+  #: () -> void
   def edit
     @user = current_user
   end
 
+  #: () -> void
   def update
     @user = current_user
     if @user.update_account(account_params)

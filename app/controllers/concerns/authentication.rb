@@ -10,33 +10,40 @@ module Authentication
     helper_method :current_user, :current_admin, :user_signed_in?, :admin_signed_in?
   end
 
+  #: () -> void
   def current_user
     Current.user_session ||= resume_session("User")
     Current.user_session&.authenticatable
   end
 
+  #: () -> void
   def current_admin
     Current.admin_session ||= resume_session("Admin")
     Current.admin_session&.authenticatable
   end
 
+  #: () -> void
   def user_signed_in?
     current_user.present?
   end
 
+  #: () -> void
   def admin_signed_in?
     current_admin.present?
   end
 
+  #: () -> void
   def authenticate_user!
     request_authentication("User", main_app.new_user_session_path) unless user_signed_in?
   end
 
+  #: () -> void
   def authenticate_admin!
     request_authentication("Admin", main_app.new_admin_session_path) unless admin_signed_in?
   end
 
   # Starts from a fresh Rails session (new id and CSRF token), so a planted session cannot be reused.
+  #: (untyped) -> void
   def start_new_session_for(account)
     reset_session_keeping_return_to(except: account.class.name)
     session_record = account.start_session(ip_address: request.remote_ip, user_agent: request.user_agent)
@@ -44,6 +51,7 @@ module Authentication
     session_record
   end
 
+  #: (untyped) -> void
   def terminate_session(type)
     resume_session(type)&.destroy
     cookies.delete(COOKIE_NAMES.fetch(type))

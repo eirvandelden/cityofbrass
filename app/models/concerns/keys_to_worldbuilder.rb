@@ -1,6 +1,7 @@
 module KeysToWorldbuilder
   extend ActiveSupport::Concern
 
+  #: (untyped, untyped) -> untyped
   def can_show?(current_user, is_admin)
     return true if privacy == 'Public'
     return false if current_user.nil?
@@ -10,6 +11,7 @@ module KeysToWorldbuilder
     return is_admin
   end
 
+  #: (untyped, untyped) -> untyped
   def can_edit?(current_user, is_admin)
     return false if current_user.nil?
     return true if current_user.id == self.resident.user_id

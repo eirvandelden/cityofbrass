@@ -4,6 +4,7 @@ class SsoController < ApplicationController
   before_action :authenticate_user!
 
 
+  #: () -> void
   def symposium
     begin
       secret = ENV["SYMPOSIUM_SSO_SECRET"]

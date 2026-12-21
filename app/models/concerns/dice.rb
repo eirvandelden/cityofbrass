@@ -24,11 +24,13 @@ module Dice
     "Standard"
   ]
 
+  #: (untyped) -> untyped
   def game_dice(core_rules)
     return self.dice if self.dice.present?
     core_rules_dice(core_rules)
   end
 
+  #: (untyped, untyped, untyped, ?untyped) -> untyped
   def display_dice_or_modifier(core_rules, modifier, dice, display = nil)
     return "#{modifier}" if CORE_DICE_MECHANICS.include? dice
 

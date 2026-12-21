@@ -1,4 +1,5 @@
 class AttachmentFilesController < ApplicationController
+  #: () -> void
   def show
     return head :not_found unless attachment_record
     return head :forbidden unless allowed_to_show_attachment?

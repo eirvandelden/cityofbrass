@@ -3,10 +3,12 @@ class AffiliationsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_resident_by_id
 
+  #: () -> void
   def index
     @affiliates = @resident.affiliates.page(params[:page])
   end
 
+  #: () -> void
   def create
     @affiliate = Resident.find_by_id(params[:affiliate_id])
 
@@ -22,6 +24,7 @@ class AffiliationsController < ApplicationController
 
   end
 
+  #: () -> void
   def create_campaign
     affiliate = Resident.find_by_id(params[:affiliate_id])
 
@@ -37,6 +40,7 @@ class AffiliationsController < ApplicationController
 
   end
 
+  #: () -> void
   def update
     @affiliate = Resident.find_by_id(params[:affiliate_id])
     unless @affiliate.nil?
@@ -64,6 +68,7 @@ class AffiliationsController < ApplicationController
     end
   end
 
+  #: () -> void
   def update_campaign
     @affiliate = Resident.find_by_id(params[:affiliate_id])
     unless @affiliate.nil?

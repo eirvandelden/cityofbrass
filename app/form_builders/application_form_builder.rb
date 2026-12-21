@@ -6,6 +6,7 @@ class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
     password: :password_field
   }.freeze
 
+  #: (untyped, ?untyped) -> untyped
   def input(attribute, options = {})
     as = options.delete(:as)
     collection = options.delete(:collection)
@@ -32,6 +33,7 @@ class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
     wrap(attribute, field_type, required, label_supplied, label_text, hint_text, wrapper_html) { field_html }
   end
 
+  #: (untyped, ?untyped) -> untyped
   def input_field(attribute, options = {})
     as = options.delete(:as)
     collection = options.delete(:collection)
@@ -44,6 +46,7 @@ class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
     end
   end
 
+  #: (untyped, ?untyped, ?untyped) -> untyped
   def button(type, value = nil, options = {})
     options[:class] = [ "button", options[:class] ].compact.join(" ")
 
@@ -52,6 +55,7 @@ class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
     super
   end
 
+  #: (untyped, ?untyped) -> untyped
   def association(attribute, options = {})
     collection    = options.delete(:collection)
     label_method  = options.delete(:label_method) || default_association_label_method(collection)

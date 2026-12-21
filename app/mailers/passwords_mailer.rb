@@ -1,4 +1,5 @@
 class PasswordsMailer < ApplicationMailer
+  #: (untyped, untyped) -> void
   def reset(account, edit_url)
     @account = account
     @edit_url = edit_url

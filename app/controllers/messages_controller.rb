@@ -7,21 +7,25 @@ class MessagesController < ApplicationController
   before_action :set_resident
   before_action :set_message, only: [:show, :edit, :update, :destroy]
 
+  #: () -> void
   def inbox
     @messages = @resident.messages_received.includes(:sender).search(params[:search]).page(params[:page])
   end
 
+  #: () -> void
   def sent
     @messages = @resident.messages_sent.includes(:recipient).search(params[:search]).page(params[:page])
   end
 
   # GET /messages/1
   # GET /messages/1.json
+  #: () -> void
   def show
     @message.readingmessage(@resident.id)
   end
 
   # GET /messages/new
+  #: () -> void
   def new
     @message = @resident.messages_sent.new(recipient_id: params[:affiliate_id])
 
@@ -39,11 +43,13 @@ class MessagesController < ApplicationController
   end
 
   # GET /messages/1/edit
+  #: () -> void
   def edit
   end
 
   # POST /messages
   # POST /messages.json
+  #: () -> void
   def create
     @message = @resident.messages_sent.new(message_params)
     respond_to do |format|
@@ -59,6 +65,7 @@ class MessagesController < ApplicationController
 
   # PATCH/PUT /messages/1
   # PATCH/PUT /messages/1.json
+  #: () -> void
   def update
     respond_to do |format|
       if @message.update(message_params)
@@ -73,6 +80,7 @@ class MessagesController < ApplicationController
 
   # DELETE /messages/1
   # DELETE /messages/1.json
+  #: () -> void
   def destroy
     @message.mark_message_deleted(@resident.id) unless @message.nil?
     respond_to do |format|

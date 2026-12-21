@@ -22,6 +22,7 @@ class Affiliation < ApplicationRecord
   validates :resident_id,  presence: true
   validates :affiliate_id, presence: true
 
+  #: (untyped, untyped) -> untyped
   def self.are_affiliates(resident, affiliate)
     return false if resident == affiliate
     return true unless find_by(resident_id: resident.id, affiliate_id: affiliate.id, status: 'accepted').nil?
@@ -29,6 +30,7 @@ class Affiliation < ApplicationRecord
     false
   end
 
+  #: (untyped, untyped) -> untyped
   def self.has_affiliation (resident, affiliate)
     return true if resident == affiliate
     return true unless find_by(resident_id: resident.id, affiliate_id: affiliate.id).nil?
@@ -36,6 +38,7 @@ class Affiliation < ApplicationRecord
     false
   end
 
+  #: (untyped, untyped) -> untyped
   def self.request(resident, affiliate)
     return false if resident == affiliate
     return false if has_affiliation(resident, affiliate)
@@ -48,6 +51,7 @@ class Affiliation < ApplicationRecord
     return true
   end
 
+  #: (untyped, untyped) -> untyped
   def self.accept(resident, affiliate)
     f1 = find_by(resident_id: resident.id, affiliate_id: affiliate.id)
     f2 = find_by(resident_id: affiliate.id, affiliate_id: resident.id)
@@ -62,6 +66,7 @@ class Affiliation < ApplicationRecord
     return true
   end
 
+  #: (untyped, untyped) -> untyped
   def self.reject(resident, affiliate)
     f1 = find_by(resident_id: resident.id, affiliate_id: affiliate.id)
     f2 = find_by(resident_id: affiliate.id, affiliate_id: resident.id)
@@ -76,6 +81,7 @@ class Affiliation < ApplicationRecord
     return true
   end
 
+  #: (untyped, untyped) -> untyped
   def self.block(resident, affiliate)
     f1 = find_by(resident_id: resident.id, affiliate_id: affiliate.id)
     f2 = find_by(resident_id: affiliate.id, affiliate_id: resident.id)

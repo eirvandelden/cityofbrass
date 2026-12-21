@@ -46,6 +46,7 @@ namespace :db do
         puts "Draw Steel seed does not seed stock creatures; no Draw Steel creature dataset is present."
       end
 
+      #: (untyped) -> untyped
       def invoke_seed_tasks(task_names)
         task_names.each do |task_name|
           task = Rake::Task["db:seed:draw_steel:#{task_name}"]

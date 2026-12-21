@@ -4,19 +4,23 @@ class PasswordsController < ApplicationController
   before_action :set_scope
   before_action :set_account_by_token, only: %i[edit update]
 
+  #: () -> void
   def new
     @account = @model.new
     @form_url = passwords_path
   end
 
+  #: () -> void
   def create
     account = @model.find_by(email: params.expect(@scope => [ :email ])[:email].to_s)
     deliver_reset(account) if account
     redirect_to login_path, notice: t("passwords.create.sent")
   end
 
+  #: () -> void
   def edit; end
 
+  #: () -> void
   def update
     if @account.reset_password(**new_password)
       start_new_session_for(@account)

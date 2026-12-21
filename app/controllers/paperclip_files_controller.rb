@@ -1,4 +1,5 @@
 class PaperclipFilesController < ApplicationController
+  #: () -> void
   def show
     if (redirect_path = legacy_gallery_redirect_path)
       return redirect_to(redirect_path, status: :moved_permanently)

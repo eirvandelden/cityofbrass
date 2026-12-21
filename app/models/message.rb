@@ -20,6 +20,7 @@ class Message < ApplicationRecord
   validates :sender_id, presence: true
   validates :recipient_id, presence: true
   validates :subject, presence: true, length: { maximum: 255 }
+  #: (untyped) -> untyped
   def self.search(search)
     query = "%#{sanitize_sql_like(search.to_s)}%"
 
@@ -29,6 +30,7 @@ class Message < ApplicationRecord
 
   # marks a message as deleted by either the sender or the recepient, which ever the user that was passed is.
   # When both sender and recepient marks it deleted, it is destroyed.
+  #: (untyped) -> untyped
   def mark_message_deleted(resident_id)
     self.sender_deleted = true if self.sender_id == resident_id
     self.recipient_deleted = true if self.recipient_id == resident_id
@@ -36,6 +38,7 @@ class Message < ApplicationRecord
   end
 
   # Read message and if it is read by recepient then mark it is read
+  #: (untyped) -> untyped
   def readingmessage(reader)
     if !self.read? && self.recipient.id==reader
       self.read_at = Time.now
@@ -44,10 +47,12 @@ class Message < ApplicationRecord
   end
 
   # Based on if a message has been read by it's recepient returns true or false.
+  #: () -> untyped
   def read?
     self.read_at.nil? ? false : true
   end
 
+  #: (untyped) -> untyped
   def can_auth(user)
     return false if user.nil?
     return true if user == sender.user

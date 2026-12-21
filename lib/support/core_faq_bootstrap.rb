@@ -60,6 +60,7 @@ module Support
     }.freeze
 
     class << self
+      #: () -> untyped
       def call
         configured_license_core_items.each { |core_item| upsert_license_faq(core_item) }
       end

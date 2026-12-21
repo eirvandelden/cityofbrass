@@ -1,6 +1,7 @@
 module KeysToEntitybuilder
   extend ActiveSupport::Concern
 
+    #: (untyped, untyped, untyped) -> untyped
     def can_show?(current_user, is_admin, record_type)
       return true if privacy == 'Public'
       return false if current_user.nil?
@@ -12,6 +13,7 @@ module KeysToEntitybuilder
       return is_admin
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def can_sheet?(current_user, is_admin, record_type)
       return true if sheet_privacy == 'Public'
       return false if current_user.nil?
@@ -23,6 +25,7 @@ module KeysToEntitybuilder
       return is_admin
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def can_edit?(current_user, is_admin, record_type)
       return false if current_user.nil?
       return is_admin if record_type.classify.include?"Stock"

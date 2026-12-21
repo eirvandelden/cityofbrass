@@ -8,11 +8,13 @@ class ResidentsController < ApplicationController
   before_action :set_resident,         only: [:edit, :update, :destroy]
 
   # GET /residents
+  #: () -> void
   def index
     @residents = Resident.joins(:user).search(params[:search]).short.order_name.page(params[:page])
   end
 
   # GET /residents/1
+  #: () -> void
   def show
     @core_faq = Support::CoreFaq.joins(:faq).active.find_by_core_item('Resident Show')
 
@@ -29,6 +31,7 @@ class ResidentsController < ApplicationController
   end
 
   # GET /residents/1
+  #: () -> void
   def districts
     @districts = @resident.districts.short.page(params[:page])
 
@@ -46,6 +49,7 @@ class ResidentsController < ApplicationController
     end
   end
 
+  #: () -> void
   def campaigns
     @cm_gm_campaigns = @resident.campaigns.short.page(params[:page])
     @cm_pc_campaigns = @resident.cm_pc_campaigns
@@ -56,6 +60,7 @@ class ResidentsController < ApplicationController
   end
 
   # GET /residents/new
+  #: () -> void
   def new
     if current_user.resident.nil?
       @core_faq = Support::CoreFaq.joins(:faq).active.find_by_core_item('Resident New')
@@ -66,11 +71,13 @@ class ResidentsController < ApplicationController
   end
 
   # GET /residents/1/:edit
+  #: () -> void
   def edit
     @resident.build_gallery_image_join if @resident.gallery_image_join.nil?
   end
 
   # POST /residents
+  #: () -> void
   def create
     @resident = current_user.build_resident(resident_params)
 
@@ -84,6 +91,7 @@ class ResidentsController < ApplicationController
   end
 
   # PATCH/PUT /residents/1
+  #: () -> void
   def update
     respond_to do |format|
       if @resident.update(resident_params)
@@ -95,6 +103,7 @@ class ResidentsController < ApplicationController
   end
 
   # PATCH/PUT /residents/1
+  #: () -> void
   def admin_update
     respond_to do |format|
       if @resident.update(admin_resident_params)

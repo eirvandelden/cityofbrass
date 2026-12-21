@@ -22,16 +22,19 @@ class ApplicationController < ActionController::Base
 
   helper_method :stock_content_available?
 
+  #: () -> void
   def clear_ajax_flash
     flash.discard if request.format.js?
   end
 
+  #: () -> void
   def check_user_status
     if current_user.inactive?
       redirect_to main_app.root_path
     end
   end
 
+  #: (untyped) -> void
   def stock_content_available?(core_rules)
     admin_signed_in? || CoreRules.stock?(core_rules)
   end

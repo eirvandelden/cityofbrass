@@ -113,26 +113,32 @@ class Resident < ApplicationRecord
   before_validation :make_slug
   before_save :mark_for_removal
 
+  #: () -> untyped
   def active?
     user.status
   end
 
+  #: () -> untyped
   def unread_messages?
     unread_message_count > 0 ? true : false
   end
 
+  #: () -> untyped
   def unread_message_count
     messages_received.where("read_at IS NULL").count
   end
 
+  #: () -> untyped
   def wb_contributions
     Worldbuilder::Contributor.joins(:district_user, :affiliate_user).includes(:district_resident).select("id", "district_id", "worldbuilder_districts.id", "worldbuilder_districts.name", "worldbuilder_districts.slug", "worldbuilder_districts.short_description", "worldbuilder_districts.updated_at").where("affiliation_id IN (?)", self.affiliated.map(&:id).uniq)
   end
 
+  #: () -> untyped
   def cm_pc_campaigns
     Campaignmanager::Player.joins(:campaign_user).includes(:campaign, :campaign_resident).where("affiliation_id IN (?)", self.affiliated.map(&:id).uniq).order("campaignmanager_campaigns.name")
   end
 
+  #: () -> untyped
   def campaign_list
     campaign_list = self.campaigns.to_a
     self.cm_pc_campaigns.each do |player|
@@ -142,6 +148,7 @@ class Resident < ApplicationRecord
     campaign_list.sort_by! { |dl| dl.name.downcase }
   end
 
+  #: (untyped) -> untyped
   def adventure_list(core_rules)
     resident_list = self.resident_adventures.core_rules_filter(core_rules).pick_list.order(:name)
     stock_list = Storybuilder::StockAdventure.core_rules_filter(core_rules).pick_list.stock_active.order(:name)
@@ -150,6 +157,7 @@ class Resident < ApplicationRecord
     full_list.group_by { |x| x.type.demodulize.titleize.pluralize }# + stock_list
   end
 
+  #: () -> untyped
   def district_list
     district_list = self.districts.pick_list.to_a
     self.wb_contributions.each do |cont|
@@ -159,6 +167,7 @@ class Resident < ApplicationRecord
     district_list.sort_by! { |dl| dl.name.downcase }
   end
 
+  #: () -> untyped
   def resident_images_sum
     sum = resident_images.total_byte_size
     return if sum.zero?
@@ -166,16 +175,19 @@ class Resident < ApplicationRecord
     Gallery::Image.format_byte_size(sum)
   end
 
+  #: (untyped) -> untyped
   def can_auth(user)
     return false if user.nil?
     return true if self == user.resident
     false
   end
 
+  #: () -> untyped
   def mark_for_removal
     self.gallery_image_join.mark_for_destruction if gallery_image_join && gallery_image_join.image_id.blank?
   end
 
+  #: (untyped) -> untyped
   def self.search(search)
     where("name like ?", "%#{search}%")
   end

@@ -1,6 +1,7 @@
 module KeysToRulebuilder
   extend ActiveSupport::Concern
 
+    #: (untyped, untyped, untyped) -> untyped
     def can_show?(current_user, is_admin, record_type)
       if self.class.const_defined?(:PRIVACY_OPTIONS)
         return true if privacy == "Public"
@@ -14,6 +15,7 @@ module KeysToRulebuilder
       end
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def can_edit?(current_user, is_admin, record_type)
       return false if current_user.nil?
       return is_admin if record_type.classify.include?"Stock"

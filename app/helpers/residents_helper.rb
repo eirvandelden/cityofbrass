@@ -1,5 +1,6 @@
 module ResidentsHelper
 
+  #: () -> untyped
   def resident_badges
     options = [
       {badge: "Owner", color: "badge-secondary", url: "https://www.embersds.com"},
@@ -13,6 +14,7 @@ module ResidentsHelper
     ]
   end
 
+  #: (untyped) -> untyped
   def badge_formatter(badges)
     begin
       items = []

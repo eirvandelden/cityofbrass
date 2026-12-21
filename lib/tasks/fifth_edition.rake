@@ -84,6 +84,7 @@ namespace :db do
         invoke_fifth_seed_tasks(FIFTH_SEED_TASKS)
       end
 
+      #: (untyped) -> untyped
       def fifth_seed_rules(file)
         records = JSON.parse(File.read(FIFTH_SEED_DIR.join(file)))
         records.each do |attrs|
@@ -98,6 +99,7 @@ namespace :db do
         puts "seeded #{records.size} #{records.first&.dig("rule_type") || "(none)"} records from #{file}"
       end
 
+      #: (untyped) -> untyped
       def fifth_seed_spells(file)
         records = JSON.parse(File.read(FIFTH_SEED_DIR.join(file)))
         records.each do |attrs|
@@ -112,6 +114,7 @@ namespace :db do
         puts "seeded #{records.size} spell records from #{file}"
       end
 
+      #: (untyped) -> untyped
       def fifth_seed_items(file)
         records = JSON.parse(File.read(FIFTH_SEED_DIR.join(file)))
         records.each do |attrs|
@@ -130,6 +133,7 @@ namespace :db do
         puts "seeded #{records.size} item records from #{file}"
       end
 
+      #: (untyped) -> untyped
       def fifth_seed_creatures(file)
         records = JSON.parse(File.read(FIFTH_SEED_DIR.join(file)))
         records.each_with_index do |attrs, index|
@@ -146,6 +150,7 @@ namespace :db do
         puts "seeded #{records.size} creature records from #{file}"
       end
 
+      #: (untyped) -> untyped
       def fifth_seed_rule_attributes(attrs)
         attrs.slice("is_shared", "is_3pp", "publisher", "source",
                     "short_description", "full_description").tap do |a|
@@ -153,6 +158,7 @@ namespace :db do
         end
       end
 
+      #: (untyped) -> untyped
       def fifth_seed_spell_attributes(attrs)
         attrs.slice("is_3pp", "publisher", "source", "school",
                     "casting_time", "components", "range", "target", "duration",
@@ -161,6 +167,7 @@ namespace :db do
         end
       end
 
+      #: (untyped, ?next_name: untyped) -> untyped
       def fifth_seed_creature_attributes(attrs, next_name: nil)
         {
           publisher:         attrs["publisher"],
@@ -172,6 +179,7 @@ namespace :db do
         }
       end
 
+      #: (untyped, untyped) -> untyped
       def fifth_replace_creature_children(creature, attrs)
         FIFTH_CREATURE_COLLECTIONS.each do |association_name, keys|
           association = creature.public_send(association_name)
@@ -186,6 +194,7 @@ namespace :db do
         end
       end
 
+      #: (untyped, untyped, untyped) -> untyped
       def fifth_normalized_creature_record(association_name, record, keys)
         normalized_record = record.slice(*keys)
 
@@ -196,12 +205,14 @@ namespace :db do
         normalized_record
       end
 
+      #: (untyped, untyped) -> untyped
       def fifth_creature_records(association_name, attrs)
         return fifth_creature_defenses(attrs) if association_name == :defenses
 
         Array(attrs[association_name.to_s])
       end
 
+      #: (untyped) -> untyped
       def fifth_creature_defenses(attrs)
         armor_class = attrs["full_description"][/\*\*Armor Class:\*\*\s*(\d+)/, 1]
         return [] if armor_class.blank?
@@ -214,6 +225,7 @@ namespace :db do
         } ]
       end
 
+      #: (untyped, ?next_name: untyped) -> untyped
       def fifth_sanitized_creature_description(text, next_name: nil)
         return text unless text.present?
 
@@ -222,16 +234,19 @@ namespace :db do
         sanitized_text.sub(/\n\n[^\n.?!:]+\n\n---\n\n\*/, "\n\n---\n\n*")
       end
 
+      #: (untyped) -> untyped
       def fifth_render_markdown(text)
         return text unless text.present?
 
         fifth_markdown_renderer.render(text)
       end
 
+      #: () -> untyped
       def fifth_markdown_renderer
         @fifth_markdown_renderer ||= Redcarpet::Markdown.new(Redcarpet::Render::HTML, FIFTH_MARKDOWN_OPTIONS)
       end
 
+      #: (untyped) -> untyped
       def invoke_fifth_seed_tasks(task_names)
         task_names.each do |task_name|
           task = Rake::Task["db:seed:5e:#{task_name}"]

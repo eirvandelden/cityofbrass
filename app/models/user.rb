@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   include Authenticatable
 
-  attr_accessor :current_password
+  attr_accessor :current_password #: untyped
 
   STATUS_OPTIONS  = [ "active", "alpha", "beta", "trial", "free", "vip", "locked", "canceled" ]
   ACTIVE_STATUS   = [ "active", "alpha", "beta", "trial", "free", "vip" ]
@@ -23,11 +23,13 @@ class User < ApplicationRecord
   validates :status, presence: true
   validates :locale, presence: true, inclusion: { in: %w[en nl it] }
 
+  #: () -> untyped
   def active?
     return false unless status.present?
     ACTIVE_STATUS.include? status
   end
 
+  #: (untyped) -> untyped
   def update_account(attributes)
     attributes = attributes.to_h.with_indifferent_access
 
@@ -38,25 +40,30 @@ class User < ApplicationRecord
     end
   end
 
+  #: () -> untyped
   def is_free?
     status == "free"
   end
 
+  #: () -> untyped
   def is_not_free?
     status != "free"
   end
 
+  #: () -> untyped
   def inactive?
     return true unless status.present?
     return true unless ACTIVE_STATUS.include? status
     false
   end
 
+  #: () -> untyped
   def has_vip_status?
     return false unless status.present?
     VIP_STATUS.include? status
   end
 
+  #: () -> untyped
   def stripe_customer
     begin
       if stripe_customer_token.present?
@@ -74,10 +81,12 @@ class User < ApplicationRecord
     end
   end
 
+  #: (untyped) -> untyped
   def self.search(search)
     joins("LEFT JOIN residents ON residents.user_id = users.id").where("email like ? or residents.name like ?", "%#{search}%", "%#{search}%")
   end
 
+  #: () -> untyped
   def make_active
     unless self.has_vip_status?
       self.status = "active"
@@ -85,6 +94,7 @@ class User < ApplicationRecord
     end
   end
 
+  #: () -> untyped
   def self.trial_expiration_warning
     trials = User.select("id, email").where([ "status = ? AND created_at > ? AND created_at < ?", :trial, 28.days.ago, 27.days.ago ])
 
@@ -95,6 +105,7 @@ class User < ApplicationRecord
     puts "Emailing #{trials.size} trial(s) about to expire."
   end
 
+  #: () -> untyped
   def self.cancel_trials
     trials = User.select("id, email").where([ "status = ? AND created_at < ?", :trial, 30.days.ago ])
 
@@ -106,6 +117,7 @@ class User < ApplicationRecord
     User.where([ "status = ? AND created_at < ?", :trial, 30.days.ago ]).update_all(status: "canceled")
   end
 
+  #: () -> untyped
   def trial_days_remaining
     days_used = (Time.now.to_date - self.created_at.to_date).to_i
     days_left = 31 - days_used
