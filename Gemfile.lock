@@ -7,16 +7,17 @@ GIT
 
 GIT
   remote: https://github.com/eirvandelden/rubocop-eirvandelden.git
-  revision: b9885e72a79f3cc525cda1416247b506ac136f8f
+  revision: 66bb976d41258bb1bbafc407f4c06c2405e47645
   specs:
-    rubocop-eirvandelden (0.1.0)
-      rubocop
+    rubocop-eirvandelden (1.0.0)
+      rubocop (~> 1.92)
       rubocop-minitest
       rubocop-obsession
       rubocop-packaging
       rubocop-performance
       rubocop-rails
       rubocop-rails-omakase
+      rubocop-rbs_inline (~> 2.0)
       rubocop-rspec
       rubocop-yard
 
@@ -469,6 +470,9 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
+    rbs-inline (0.14.0)
+      prism (>= 0.29)
+      rbs (~> 4.0)
     rdoc (8.1.0)
       erb
       prism (>= 1.6.0)
@@ -518,6 +522,10 @@ GEM
       rubocop (>= 1.72)
       rubocop-performance (>= 1.24)
       rubocop-rails (>= 2.30)
+    rubocop-rbs_inline (2.0.0)
+      lint_roller (~> 1.1)
+      rbs-inline
+      rubocop (>= 1.72.1, < 2.0)
     rubocop-rspec (3.10.2)
       lint_roller (~> 1.1)
       regexp_parser (>= 2.0)
