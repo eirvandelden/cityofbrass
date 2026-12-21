@@ -9,6 +9,7 @@ module Rulebuilder
       before_action :set_item,            only: [ :show, :edit, :update, :destroy, :options ]
       before_action :set_items,           only: [ :index ]
 
+      #: () -> void
       def create
         @item = klass.new(item_params)
         @item.build_gallery_image_join if @item.gallery_image_join.nil?
@@ -26,6 +27,7 @@ module Rulebuilder
         end
       end
 
+      #: () -> void
       def update
         respond_to do |format|
           if @item.update(item_params)
@@ -40,6 +42,7 @@ module Rulebuilder
         end
       end
 
+      #: () -> void
       def destroy
         respond_to do |format|
           if @item.update(item_params)

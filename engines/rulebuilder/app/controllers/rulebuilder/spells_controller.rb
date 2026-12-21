@@ -4,6 +4,7 @@ module Rulebuilder
   class SpellsController < ApplicationController
 
     # GET /spells
+    #: () -> void
     def index
       if (current_user.is_free?) && (@type.include?"Resident")
         @sub = "#{current_user.resident.resident_spells.count} / #{Quota.limit(current_user, @type)}"
@@ -16,6 +17,7 @@ module Rulebuilder
     end
 
     # GET /spells/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -25,6 +27,7 @@ module Rulebuilder
     end
 
     # GET /spells/new
+    #: () -> void
     def new
       @spell = klass.new
       @spell.resident_id = current_user.resident.id
@@ -38,6 +41,7 @@ module Rulebuilder
     end
 
     # GET /spells/1/edit
+    #: () -> void
     def edit
       @spell.build_gallery_image_join if @spell.gallery_image_join.nil?
 
@@ -48,6 +52,7 @@ module Rulebuilder
     end
 
     # POST /spells
+    #: () -> void
     def create
       @spell = klass.new (spell_params)
       @spell.resident_id = current_user.resident.id
@@ -67,6 +72,7 @@ module Rulebuilder
     end
 
     # PATCH/PUT /spells/1
+    #: () -> void
     def update
       respond_to do |format|
         if @spell.update(spell_params)
@@ -82,10 +88,12 @@ module Rulebuilder
     end
 
     # GET /spells/1/:options
+    #: () -> void
     def options
     end
 
     # DELETE /spells/1
+    #: () -> void
     def destroy
       @spell.destroy
       respond_to do |format|

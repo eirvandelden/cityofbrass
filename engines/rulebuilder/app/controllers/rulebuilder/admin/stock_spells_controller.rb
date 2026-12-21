@@ -9,6 +9,7 @@ module Rulebuilder
       before_action :set_spell,           only: [ :show, :edit, :update, :destroy, :options ]
       before_action :set_spells,          only: [ :index ]
 
+      #: () -> void
       def create
         @spell = klass.new(spell_params)
         @spell.build_gallery_image_join if @spell.gallery_image_join.nil?
@@ -26,6 +27,7 @@ module Rulebuilder
         end
       end
 
+      #: () -> void
       def update
         respond_to do |format|
           if @spell.update(spell_params)
@@ -40,6 +42,7 @@ module Rulebuilder
         end
       end
 
+      #: () -> void
       def destroy
         respond_to do |format|
           if @spell.update(spell_params)
