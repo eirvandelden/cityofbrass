@@ -59,14 +59,17 @@ module Storybuilder
     before_validation :nil_if_blank
     before_save :mark_for_removal
 
+    #: (untyped) -> untyped
     def self.search(search)
       where("storybuilder_adventures.name like ?", "%#{search}%")
     end
 
+    #: (untyped) -> untyped
     def self.core_rules_filter(core_rules)
       where("storybuilder_adventures.core_rules like ?", "%#{core_rules}%")
     end
 
+    #: () -> untyped
     def self.simple_type
       self.type.demodulize
     end

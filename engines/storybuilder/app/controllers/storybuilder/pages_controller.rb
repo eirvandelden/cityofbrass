@@ -20,6 +20,7 @@ module Storybuilder
 
     # GET /pages
     # GET /pages.json
+    #: () -> void
     def index
       if @parent_object.user.is_free?
         @sub = "#{@parent_object.pages.count} / #{Quota.limit(current_user, 'Page')}"
@@ -38,10 +39,12 @@ module Storybuilder
 
     # GET /pages/1
     # GET /pages/1.json
+    #: () -> void
     def show
     end
 
     # GET /pages/new
+    #: () -> void
     def new
       @page = @parent_object.pages.new(parent_id: params[:parent_id])
       unless @page.parent_id.blank?
@@ -53,17 +56,20 @@ module Storybuilder
     end
 
     # GET /pages/1/:edit
+    #: () -> void
     def edit
       @page.build_menu_item_join if @page.menu_item_join.nil?
       @page.build_gallery_image_join if @page.gallery_image_join.nil?
     end
 
     # GET /pages/1/:options
+    #: () -> void
     def options
     end
 
     # POST /pages
     # POST /pages.json
+    #: () -> void
     def create
       @page = @parent_object.pages.new(page_params)
       @page.build_gallery_image_join if @page.gallery_image_join.nil?
@@ -85,6 +91,7 @@ module Storybuilder
 
     # PATCH/PUT /pages/1
     # PATCH/PUT /pages/1.json
+    #: () -> void
     def update
       respond_to do |format|
         if @page.update(page_params)
@@ -99,6 +106,7 @@ module Storybuilder
 
     # DELETE /pages/1
     # DELETE /pages/1.json
+    #: () -> void
     def destroy
       @page.destroy
       respond_to do |format|

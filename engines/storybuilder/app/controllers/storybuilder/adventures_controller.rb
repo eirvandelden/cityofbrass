@@ -5,6 +5,7 @@ module Storybuilder
 
     # GET /adventures
     # GET /adventures.json
+    #: () -> void
     def index
       respond_to do |format|
         format.html
@@ -14,6 +15,7 @@ module Storybuilder
     end
 
     # GET /adventures/1
+    #: () -> void
     def show
       @adventure_children = @adventure.children.to_a.sort_by! { |ae| ae.name.downcase }
       respond_to do |format|
@@ -24,6 +26,7 @@ module Storybuilder
     end
 
     # GET /adventures/1
+    #: () -> void
     def campaign
       respond_to do |format|
         format.html
@@ -31,6 +34,7 @@ module Storybuilder
     end
 
     # GET /adventures/new
+    #: () -> void
     def new
       @adventure = klass.new(parent_id: params[:parent])
       @adventure.resident_id = current_user.resident.id if @type.include?"Resident"
@@ -43,17 +47,20 @@ module Storybuilder
     end
 
     # GET /adventures/1/:edit
+    #: () -> void
     def edit
       @adventure.build_menu_item_join if @adventure.menu_item_join.nil?
       @adventure.build_gallery_image_join if @adventure.gallery_image_join.nil?
     end
 
     # GET /adventures/1/:options
+    #: () -> void
     def options
     end
 
     # POST /adventures
     # POST /adventures.json
+    #: () -> void
     def create
       @adventure = klass.new(adventure_params)
       @adventure.resident_id = current_user.resident.id if @type.include?"Resident"
@@ -75,6 +82,7 @@ module Storybuilder
 
     # PATCH/PUT /adventures/1
     # PATCH/PUT /adventures/1.json
+    #: () -> void
     def update
       respond_to do |format|
         if @adventure.update(adventure_params)
@@ -89,6 +97,7 @@ module Storybuilder
 
     # DELETE /adventures/1
     # DELETE /adventures/1.json
+    #: () -> void
     def destroy
       @adventure.destroy
       respond_to do |format|
