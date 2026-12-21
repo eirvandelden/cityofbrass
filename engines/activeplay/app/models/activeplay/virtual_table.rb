@@ -38,6 +38,7 @@ module Activeplay
 
     validates :campaign_id, presence: true
 
+    #: () -> untyped
     def privacy
       return campaign.privacy
     end
