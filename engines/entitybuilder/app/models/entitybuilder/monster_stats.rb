@@ -51,8 +51,10 @@ module Entitybuilder
 
     #: () -> untyped
     def fortitude = defense("Fortitude")
+
     #: () -> untyped
     def reflex = defense("Reflex")
+
     #: () -> untyped
     def will = defense("Will")
 
