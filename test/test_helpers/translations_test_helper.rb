@@ -15,7 +15,7 @@ module TranslationsTestHelper
 
     restore_translations
 
-    flunk "#{self.class.name}##{name} left I18n without the #{missing.to_sentence} locales"
+    flunk "#{self.class.name}##{name} left I18n without the #{missing.to_sentence} #{"locale".pluralize(missing.size)}"
   end
 
   private

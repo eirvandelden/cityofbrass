@@ -33,6 +33,13 @@ class TranslationsTestHelperTest < ActiveSupport::TestCase
     end
   end
 
+  # Offers every app locale but Italian, the way the gem's config offers English only.
+  class ConfigWithoutItalian < I18n::Config
+    def available_locales = [ :en, :nl ]
+
+    def available_locales_set = [ :en, "en", :nl, "nl" ]
+  end
+
   setup do
     @original_config = I18n.config
     @original_backend = I18n.backend
@@ -72,6 +79,15 @@ class TranslationsTestHelperTest < ActiveSupport::TestCase
 
     assert_equal [ :en, :nl, :it ], I18n.available_locales
     assert_translations_back
+  end
+
+  test "names a single missing locale in the singular" do
+    I18n.eager_load!
+    I18n.config = ConfigWithoutItalian.new
+
+    error = assert_raises(Minitest::Assertion) { GuardedHost.new.assert_every_locale_loaded }
+
+    assert_equal "TranslationsTestHelperTest::GuardedHost#test_leaky left I18n without the it locale", error.message
   end
 
   test "passes when every app locale is loaded" do
