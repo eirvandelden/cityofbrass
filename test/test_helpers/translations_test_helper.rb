@@ -28,7 +28,7 @@ module TranslationsTestHelper
     # A locale is missing when the loaded translations lack it, or when I18n.config
     # no longer offers it. Translations that were never loaded lack nothing.
     def unloaded_locales
-      app_locales = Rails.application.config.i18n.available_locales
+      app_locales = I18n::Config.new.available_locales
       loaded = I18n.backend.initialized? ? I18n.backend.available_locales : app_locales
       app_locales - (I18n.available_locales & loaded)
     end
