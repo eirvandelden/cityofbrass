@@ -20,6 +20,7 @@ module Billing
 
     CUSTOMER_ARRAY = [CUSTOMER_CREATED, CUSTOMER_UPDATED, CUSTOMER_DELETED]
 
+    #: () -> void
     def stripe
       begin
         logger.info "Received stripe event with ID: #{params[:id]}"

@@ -13,6 +13,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /known_spells
+    #: () -> void
     def index
       @spells = @parent_object.spells
 
@@ -24,6 +25,7 @@ module Entitybuilder
     end
 
     # GET /known_spells/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -33,6 +35,7 @@ module Entitybuilder
     end
 
     # GET /known_spells/new
+    #: () -> void
     def new
       @known_spell = @parent_object.known_spells.new
       @known_spell.sort_order = @parent_object.known_spells.size
@@ -45,6 +48,7 @@ module Entitybuilder
     end
 
     # GET /known_spells/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -53,6 +57,7 @@ module Entitybuilder
     end
 
     # GET /known_spells/1/use_spell
+    #: () -> void
     def use_spell
       @type = @parent_type
       set_used = @known_spell.used == true ? false : true
@@ -67,6 +72,7 @@ module Entitybuilder
     end
 
     # POST /known_spells
+    #: () -> void
     def create
       @known_spell = @parent_object.known_spells.new(known_spell_params)
 
@@ -84,6 +90,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /known_spells/1
+    #: () -> void
     def update
       respond_to do |format|
         if @known_spell.update(known_spell_params)
@@ -98,6 +105,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -113,6 +121,7 @@ module Entitybuilder
     end
 
     # DELETE /known_spells/1
+    #: () -> void
     def destroy
       @known_spell.destroy
 

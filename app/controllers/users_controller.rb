@@ -3,14 +3,17 @@ class UsersController < ApplicationController
   before_action :authenticate_admin!
   before_action :set_user, only: [:show, :edit, :update, :destroy]
 
+  #: () -> void
   def index
     @users = User.search(params[:search]).order_status.order_email.page(params[:page]).per(20)
   end
 
+  #: () -> void
   def new
     @user = User.new
   end
 
+  #: () -> void
   def create
     @user = User.new(create_user_params)
     if @user.save
@@ -20,9 +23,11 @@ class UsersController < ApplicationController
     end
   end
 
+  #: () -> void
   def edit
   end
 
+  #: () -> void
   def update
     respond_to do |format|
       if @user.update(user_params)

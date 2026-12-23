@@ -10,6 +10,7 @@ module Gallery
 
     validates :resident_id, presence: true
 
+    #: () -> untyped
     def self.max_file_size
       1.megabyte
     end

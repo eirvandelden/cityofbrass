@@ -4,6 +4,7 @@ module Report
   class WorldbuilderSnapshotsController < ApplicationController
 
     # GET /resident_snapshots
+    #: () -> void
     def index
 
       @paid_counts = {}

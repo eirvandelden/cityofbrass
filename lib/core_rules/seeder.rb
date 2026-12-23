@@ -11,6 +11,7 @@ module CoreRules
       with_toc_data: true
     }.freeze
 
+    #: (untyped, untyped) -> untyped
     def seed_rules(seed_dir, file)
       records = JSON.parse(File.read(seed_dir.join(file)))
       records.each do |attrs|
@@ -28,6 +29,7 @@ module CoreRules
       puts "seeded #{records.size} #{records.first&.dig("rule_type") || "(none)"} records from #{file}"
     end
 
+    #: (untyped, untyped) -> untyped
     def seed_spells(seed_dir, file)
       records = JSON.parse(File.read(seed_dir.join(file)))
       records.each do |attrs|
@@ -46,12 +48,14 @@ module CoreRules
       puts "seeded #{records.size} ability/spell records from #{file}"
     end
 
+    #: (untyped, untyped) -> untyped
     def seed_attributes(attrs, keys)
       attrs.slice(*keys).tap do |seed_attrs|
         seed_attrs["full_description"] = render_markdown(seed_attrs["full_description"])
       end
     end
 
+    #: (untyped) -> untyped
     def render_markdown(text)
       return text unless text.present?
       return text if html_fragment?(text)
@@ -59,10 +63,12 @@ module CoreRules
       markdown_renderer.render(text)
     end
 
+    #: () -> untyped
     def markdown_renderer
       Redcarpet::Markdown.new(Redcarpet::Render::HTML, MARKDOWN_OPTIONS)
     end
 
+    #: (untyped) -> bool
     def html_fragment?(text)
       text.lstrip.start_with?("<")
     end

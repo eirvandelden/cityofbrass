@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :check_target
 
     # DELETE /creatures/1/monster_build/overrides/armor_class
+    #: () -> void
     def destroy
       @parent_object.reset_monster_value(params[:id])
       redirect_to edit_polymorphic_path([ @parent_object, :monster_build ]),

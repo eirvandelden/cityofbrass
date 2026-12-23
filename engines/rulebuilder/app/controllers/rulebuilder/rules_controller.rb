@@ -4,6 +4,7 @@ module Rulebuilder
   class RulesController < ApplicationController
 
     # GET /rules
+    #: () -> void
     def index
       if (current_user.is_free?) && (@type.include?"Resident")
         @sub = "#{current_user.resident.resident_rules.count} / #{Quota.limit(current_user, @type)}"
@@ -16,6 +17,7 @@ module Rulebuilder
     end
 
     # GET /rules/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -25,6 +27,7 @@ module Rulebuilder
     end
 
     # GET /rules/new
+    #: () -> void
     def new
       @rule = klass.new
       @rule.resident_id = current_user.resident.id if @type.include?"Resident"
@@ -39,6 +42,7 @@ module Rulebuilder
     end
 
     # GET /rules/1/edit
+    #: () -> void
     def edit
       @rule.build_gallery_image_join if @rule.gallery_image_join.nil?
 
@@ -50,6 +54,7 @@ module Rulebuilder
     end
 
     # POST /rules
+    #: () -> void
     def create
       @rule = klass.new (rule_params)
       @rule.resident_id = current_user.resident.id if @type.include?"Resident"
@@ -69,6 +74,7 @@ module Rulebuilder
     end
 
     # PATCH/PUT /rules/1
+    #: () -> void
     def update
       respond_to do |format|
         if @rule.update(rule_params)
@@ -84,10 +90,12 @@ module Rulebuilder
     end
 
     # GET /rules/1/:options
+    #: () -> void
     def options
     end
 
     # DELETE /rules/1
+    #: () -> void
     def destroy
       @rule.destroy
       respond_to do |format|

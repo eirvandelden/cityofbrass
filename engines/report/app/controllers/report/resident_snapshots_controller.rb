@@ -4,6 +4,7 @@ module Report
   class ResidentSnapshotsController < ApplicationController
 
     # GET /resident_snapshots
+    #: () -> void
     def index
       #@resident_snapshots = ResidentSnapshot
     end

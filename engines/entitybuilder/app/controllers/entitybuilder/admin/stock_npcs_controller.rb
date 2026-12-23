@@ -18,11 +18,13 @@ module Entitybuilder
       before_action :can_show,             only: [ :show, :card_summary ]
       before_action :can_sheet,            only: [ :sheet, :profile, :card, :card_summary ]
 
+      #: () -> void
       def new
         super
         @entity.privacy = "Private"
       end
 
+      #: () -> void
       def create
         @entity = klass.new(entity_params)
         @entity.build_gallery_image_join if @entity.gallery_image_join.nil?
@@ -40,6 +42,7 @@ module Entitybuilder
         end
       end
 
+      #: () -> void
       def update
         respond_to do |format|
           if @entity.update(entity_params)
@@ -54,6 +57,7 @@ module Entitybuilder
         end
       end
 
+      #: () -> void
       def destroy
         respond_to do |format|
           if @entity.update(entity_params)

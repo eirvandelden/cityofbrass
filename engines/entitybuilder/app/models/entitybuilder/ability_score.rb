@@ -19,6 +19,7 @@ module Entitybuilder
 
     before_validation :nil_if_blank
 
+    #: (untyped) -> untyped
     def calculated_score(all_modifiers)
       if self.score.present?
           return self.score
@@ -36,6 +37,7 @@ module Entitybuilder
       end
     end
 
+    #: (untyped) -> untyped
     def calculated_modifier(all_modifiers)
       if self.modifier.present?
           return self.modifier

@@ -11,6 +11,7 @@ module Billing
 
     # GET /subscriptions
     # GET /subscriptions.json
+    #: () -> void
     def index
       respond_to do |format|
         if current_user.subscription
@@ -25,6 +26,7 @@ module Billing
 
     # GET /subscriptions/1
     # GET /subscriptions/1.json
+    #: () -> void
     def show
       customer = @subscription.user.stripe_customer
       @stripe_subscription = @subscription.stripe_subscription(customer)
@@ -38,6 +40,7 @@ module Billing
 
     # GET /subscriptions/1
     # GET /subscriptions/1.json
+    #: () -> void
     def invoices
       @invoices = @subscription.stripe_invoices(@subscription.user.stripe_customer)
       respond_to do |format|
@@ -49,6 +52,7 @@ module Billing
 
     # GET /subscriptions/1
     # GET /subscriptions/1.json
+    #: () -> void
     def invoice
       @invoice = @subscription.stripe_invoice(params[:invoice_id])
       respond_to do |format|
@@ -59,6 +63,7 @@ module Billing
     end
 
     # GET /subscriptions/new
+    #: () -> void
     def new
       @subscription = current_user.build_subscription
 
@@ -70,6 +75,7 @@ module Billing
     end
 
     # GET /subscriptions/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
         format.html
@@ -79,6 +85,7 @@ module Billing
 
     # POST /subscriptions
     # POST /subscriptions.json
+    #: () -> void
     def create
       @subscription = current_user.build_subscription
 
@@ -97,6 +104,7 @@ module Billing
 
     # PATCH/PUT /subscriptions/1
     # PATCH/PUT /subscriptions/1.json
+    #: () -> void
     def update
       respond_to do |format|
         if @subscription.reactivate_subscription(@subscription.user.stripe_customer)
@@ -113,6 +121,7 @@ module Billing
 
     # DELETE /subscriptions/1
     # DELETE /subscriptions/1.json
+    #: () -> void
     def destroy
       @subscription.cancel_subscription(@subscription.user.stripe_customer)
       respond_to do |format|

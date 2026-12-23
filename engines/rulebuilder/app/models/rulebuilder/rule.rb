@@ -48,38 +48,46 @@ module Rulebuilder
     validates :source, length: { maximum: 255 }
     before_save :mark_for_removal
 
+    #: () -> untyped
     def tag_list
       Array(tags).join(', ')
     end
 
+    #: (untyped) -> untyped
     def tag_list=(names)
       self.tags = names.split(',').map do |n|
         n = n.parameterize.tr('-', ' ').strip
       end.uniq.sort
     end
 
+    #: () -> untyped
     def category_list
       Array(categories).join(', ').titleize
     end
 
+    #: (untyped) -> untyped
     def category_list=(names)
       self.categories = names.split(',').map do |n|
         n = n.parameterize.tr('-', ' ').strip
       end.uniq.sort
     end
 
+    #: (untyped) -> untyped
     def self.search(search)
       where("rulebuilder_rules.name like ?", "%#{search}%")
     end
 
+    #: (untyped) -> untyped
     def self.core_rules_filter(core_rules_filter)
       where("rulebuilder_rules.core_rules like ?", "%#{core_rules_filter}%")
     end
 
+    #: (untyped) -> untyped
     def self.rule_type_filter(rule_type_filter)
       where("rulebuilder_rules.rule_type like ?", "%#{rule_type_filter}%")
     end
 
+    #: () -> untyped
     def valid_rule_type
       unless self.core_rules.present? && self.rule_type.present? && (CoreRules::Rule.rule_types(self.core_rules).include? self.rule_type)
         errors.add(:rule_type, "is not valid.")

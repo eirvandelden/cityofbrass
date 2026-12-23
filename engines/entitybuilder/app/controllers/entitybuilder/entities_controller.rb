@@ -5,6 +5,7 @@ module Entitybuilder
 
     # GET /entities
     # GET /entities.json
+    #: () -> void
     def index
       respond_to do |format|
         format.html
@@ -15,6 +16,7 @@ module Entitybuilder
 
     # GET /entities/1
     # GET /entities/1.json
+    #: () -> void
     def sheet
       respond_to do |format|
         format.html
@@ -26,6 +28,7 @@ module Entitybuilder
 
     # GET /entities/1
     # GET /entities/1.json
+    #: () -> void
     def profile
       respond_to do |format|
         format.html
@@ -37,6 +40,7 @@ module Entitybuilder
 
     # GET /entities/1
     # GET /entities/1.json
+    #: () -> void
     def card
       respond_to do |format|
         format.html
@@ -47,6 +51,7 @@ module Entitybuilder
 
     # GET /entities/1
     # GET /entities/1.json
+    #: () -> void
     def card_summary
       respond_to do |format|
         format.js
@@ -55,6 +60,7 @@ module Entitybuilder
 
     # GET /entities/1
     # GET /entities/1.json
+    #: () -> void
     def notes
       respond_to do |format|
         format.js
@@ -63,6 +69,7 @@ module Entitybuilder
 
     # GET /entities/1
     # GET /entities/1.json
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -72,6 +79,7 @@ module Entitybuilder
     end
 
     # GET /entities/new
+    #: () -> void
     def new
       @entity = klass.new
       @entity.resident_id = current_user.resident.id if @type.include?"Resident"
@@ -80,17 +88,20 @@ module Entitybuilder
     end
 
     # GET /entities/1/:edit
+    #: () -> void
     def edit
       @entity.build_gallery_image_join if @entity.gallery_image_join.nil?
       @entity.build_campaign_join if @entity.campaign_join.nil?
     end
 
     # GET /entities/1/:options
+    #: () -> void
     def options
     end
 
     # POST /entities
     # POST /entities.json
+    #: () -> void
     def create
       @entity = klass.new(entity_params)
       @entity.resident_id = current_user.resident.id if @type.include?"Resident"
@@ -118,6 +129,7 @@ module Entitybuilder
 
     # PATCH/PUT /entities/1
     # PATCH/PUT /entities/1.json
+    #: () -> void
     def update
       respond_to do |format|
         if @entity.update(entity_params)
@@ -134,6 +146,7 @@ module Entitybuilder
 
     # PATCH/PUT /entities/1
     # PATCH/PUT /entities/1.json
+    #: () -> void
     def update_notes
       respond_to do |format|
         if @entity.update(entity_params)
@@ -146,6 +159,7 @@ module Entitybuilder
 
     # DELETE /entities/1
     # DELETE /entities/1.json
+    #: () -> void
     def destroy
       @entity.destroy
       respond_to do |format|

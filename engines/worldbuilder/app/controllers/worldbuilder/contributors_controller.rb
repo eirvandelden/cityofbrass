@@ -9,17 +9,20 @@ module Worldbuilder
     before_action :set_contributor, only: [:show, :edit, :update, :destroy]
 
     # GET /contributors
+    #: () -> void
     def index
       @contributors = @district.contributors.includes([:affiliate_user]).page(params[:page])
     end
 
     # GET /contributors/new
+    #: () -> void
     def new
       @contributor = @district.contributors.new
       @aff_list = @district.resident.affiliations.where("status = 'accepted'").collect {|a| [a.affiliate.name, a.id]}.sort
     end
 
     # POST /contributors
+    #: () -> void
     def create
       @contributor = @district.contributors.create(contributor_params)
       @aff_list = @district.resident.affiliations.where("status = 'accepted'").collect {|a| [a.affiliate.name, a.id]}.sort
@@ -34,6 +37,7 @@ module Worldbuilder
     end
 
     # DELETE /contributors/1
+    #: () -> void
     def destroy
       @contributor.destroy
     end

@@ -1,5 +1,6 @@
 module UsersHelper
 
+  #: (untyped) -> untyped
   def status_style(status)
     case status
       when 'active'

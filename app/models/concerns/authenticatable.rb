@@ -22,6 +22,7 @@ module Authenticatable
   end
 
   class_methods do
+    #: (email: untyped, password: untyped) -> untyped
     def authenticate_by_credentials(email:, password:)
       account = find_by(email: email)
       return account.authenticate_unless_locked(password) if account
@@ -31,6 +32,7 @@ module Authenticatable
     end
   end
 
+  #: (untyped) -> untyped
   def authenticate_unless_locked(password)
     unlock if lock_expired?
     raise Locked if locked?
@@ -38,20 +40,24 @@ module Authenticatable
     authenticate(password) || register_failed_attempt
   end
 
+  #: () -> bool
   def locked?
     locked_at.present?
   end
 
+  #: () -> untyped
   def unlock
     update_columns(failed_attempts: 0, locked_at: nil)
   end
 
   # Counts in SQL so parallel wrong guesses on stale copies all count.
+  #: () -> untyped
   def register_failed_attempt
     self.class.where(id: id).update_all([ FAILED_ATTEMPT_SQL, MAXIMUM_ATTEMPTS, Time.current ])
     nil
   end
 
+  #: (ip_address: untyped, user_agent: untyped) -> untyped
   def start_session(ip_address:, user_agent:)
     transaction do
       update_columns(failed_attempts: 0, **tracking_columns(ip_address))
@@ -60,6 +66,7 @@ module Authenticatable
   end
 
   # Ends every session, including one the resetting browser still holds: it may be the stolen one.
+  #: (password: untyped, password_confirmation: untyped) -> untyped
   def reset_password(password:, password_confirmation:)
     transaction do
       saved = update(password: password, password_confirmation: password_confirmation)

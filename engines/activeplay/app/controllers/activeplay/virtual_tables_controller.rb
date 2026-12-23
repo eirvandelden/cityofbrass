@@ -11,12 +11,15 @@ module Activeplay
 
     before_action :set_token, only: [:show, :new_token]
 
+    #: () -> void
     def show
     end
 
+    #: () -> void
     def new_token
     end
 
+    #: () -> void
     def index
       redirect_to main_app.root_path
     end

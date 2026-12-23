@@ -7,6 +7,7 @@ module Entitybuilder
       RICH_TEXTS = %i[full_description introduction notes].freeze
       RULE_RICH_TEXTS = %i[full_description benefit normal special].freeze
 
+      #: (version_label: untyped, ?monster_level: untyped) -> untyped
       def create_version(version_label:, monster_level: nil)
         version = build_version(version_label)
         return version unless valid_version?(version, monster_level)

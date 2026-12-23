@@ -8,11 +8,13 @@ module Billing
     before_action :set_event, only: [:show, :edit, :update, :destroy]
 
     # GET /events
+    #: () -> void
     def index
       @events = Event.search(params[:search]).order_event_date.page(params[:page]).per(20)
     end
 
     # GET /events/1
+    #: () -> void
     def show
     end
 

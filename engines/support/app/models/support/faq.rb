@@ -9,10 +9,12 @@ module Support
     validates :topic, length: { maximum: 255 }
     validates :question, presence: true, length: { maximum: 255 }
 
+    #: () -> untyped
     def new_topic
       #topic
     end
 
+    #: (untyped) -> untyped
     def new_topic=(t)
       if !t.blank?
         self.topic = t

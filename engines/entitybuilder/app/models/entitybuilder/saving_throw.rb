@@ -17,6 +17,7 @@ module Entitybuilder
 
     before_validation :nil_if_blank
 
+    #: (untyped, untyped, untyped) -> untyped
     def calculated_bonus(ability_scores, all_modifiers, all_base_values)
       if self.bonus.present?
           return self.bonus

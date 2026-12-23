@@ -1,6 +1,7 @@
 module Report
   module ApplicationHelper
 
+    #: () -> untyped
     def report_menu
       options = [
         {label: 'Dashboard', link: 'dashboards'},
@@ -15,6 +16,7 @@ module Report
       ]
     end
 
+    #: () -> untyped
     def user_status
       ['active', 'free']
     end

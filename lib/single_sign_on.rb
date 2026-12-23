@@ -6,16 +6,19 @@ class SingleSignOn
   NONCE_EXPIRY_TIME = 10.minutes
 
   attr_accessor(*ACCESSORS)
-  attr_accessor :sso_secret, :sso_url
+  attr_accessor :sso_secret, :sso_url #: untyped
 
+  #: () -> untyped
   def self.sso_secret
     raise RuntimeError, "sso_secret not implemented on class, be sure to set it on instance"
   end
 
+  #: () -> untyped
   def self.sso_url
     raise RuntimeError, "sso_url not implemented on class, be sure to set it on instance"
   end
 
+  #: (untyped, ?untyped) -> untyped
   def self.parse(payload, sso_secret = nil)
     sso = new
     sso.sso_secret = sso_secret if sso_secret
@@ -55,34 +58,41 @@ class SingleSignOn
     sso
   end
 
+  #: () -> untyped
   def sso_secret
     @sso_secret || self.class.sso_secret
   end
 
+  #: () -> untyped
   def sso_url
     @sso_url || self.class.sso_url
   end
 
+  #: () -> untyped
   def custom_fields
     @custom_fields ||= {}
   end
 
 
+  #: (untyped) -> untyped
   def sign(payload)
     OpenSSL::HMAC.hexdigest("sha256", sso_secret, payload)
   end
 
 
+  #: (?untyped) -> untyped
   def to_url(base_url=nil)
     base = "#{base_url || sso_url}"
     "#{base}#{base.include?('?') ? '&' : '?'}#{payload}"
   end
 
+  #: () -> untyped
   def payload
     payload = Base64.encode64(unsigned_payload)
     "sso=#{CGI::escape(payload)}&sig=#{sign(payload)}"
   end
 
+  #: () -> untyped
   def unsigned_payload
     payload = {}
     ACCESSORS.each do |k|

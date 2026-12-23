@@ -4,10 +4,12 @@ module Importer
   module Sources
     class GameMaster5Xml
       class Detector
+        #: (untyped) -> void
         def initialize(io)
           @io = io
         end
 
+        #: () -> untyped
         def kind
           return "unsupported" if document.root.blank?
 
@@ -18,6 +20,7 @@ module Importer
           rewind
         end
 
+        #: () -> untyped
         def entity_counts
           return {} if document.root.blank?
 

@@ -45,20 +45,24 @@ module Rulebuilder
     before_save :mark_for_removal
     before_validation :set_privacy, on: :create
 
+    #: () -> untyped
     def tag_list
       Array(tags).join(', ')
     end
 
+    #: (untyped) -> untyped
     def tag_list=(names)
       self.tags = names.split(',').map do |n|
         n = n.parameterize.tr('-', ' ').strip
       end.uniq.sort
     end
 
+    #: (untyped) -> untyped
     def self.search(search)
       where("rulebuilder_items.name like ?", "%#{search}%")
     end
 
+    #: (untyped) -> untyped
     def self.core_rules_filter(core_rules_filter)
       where("rulebuilder_items.core_rules like ?", "%#{core_rules_filter}%")
     end

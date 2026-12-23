@@ -9,6 +9,7 @@ module Rulebuilder
       before_action :set_rule,            only: [ :show, :edit, :update, :destroy, :options ]
       before_action :set_rules,           only: [ :index ]
 
+      #: () -> void
       def create
         @rule = klass.new(rule_params)
         @rule.is_shared = true
@@ -26,6 +27,7 @@ module Rulebuilder
         end
       end
 
+      #: () -> void
       def update
         respond_to do |format|
           if @rule.update(rule_params)
@@ -40,6 +42,7 @@ module Rulebuilder
         end
       end
 
+      #: () -> void
       def destroy
         respond_to do |format|
           if @rule.update(rule_params)

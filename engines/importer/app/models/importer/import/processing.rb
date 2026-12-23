@@ -8,6 +8,7 @@ module Importer
       CORE_RULES = "dnd5e"
       LOCAL_NAME_LIMIT = 64
 
+      #: () -> untyped
       def process!
         update!(status: "running", started_at: Time.current)
         prepare_files_from_preview! if import_files.empty?
@@ -19,6 +20,7 @@ module Importer
         update!(status: "failed", finished_at: Time.current, summary: { "error" => error.message })
       end
 
+      #: () -> untyped
       def prepare_files_from_preview!
         return if preview.blank?
 

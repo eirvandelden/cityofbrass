@@ -95,6 +95,7 @@ namespace :db do
 
       # ── Helpers ────────────────────────────────────────────────────────
 
+      #: (untyped) -> untyped
       def seed_items(file)
         records = JSON.parse(File.read(PF2E_SEED_DIR.join(file)))
         records.each do |attrs|
@@ -113,6 +114,7 @@ namespace :db do
         puts "seeded #{records.size} #{records.first&.dig("category") || "(none)"} records from #{file}"
       end
 
+      #: (untyped) -> untyped
       def seed_creatures(file)
         records = JSON.parse(File.read(PF2E_SEED_DIR.join(file)))
         records.each do |attrs|

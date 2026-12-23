@@ -115,14 +115,17 @@ module Campaignmanager
     before_validation :nil_if_blank
     before_save :mark_for_removal
 
+    #: (untyped) -> untyped
     def self.search(search)
       where("campaignmanager_campaigns.name like ?", "%#{search}%")
     end
 
+    #: () -> untyped
     def active_adventure_id
       active_adventure_join&.adventure_id
     end
 
+    #: (untyped) -> untyped
     def active_adventure_id=(adventure_id)
       campaign_adventure_joins.update_all(active: false)
       return if adventure_id.blank?

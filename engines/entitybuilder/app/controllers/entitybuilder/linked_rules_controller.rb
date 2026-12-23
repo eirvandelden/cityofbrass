@@ -14,6 +14,7 @@ module Entitybuilder
     before_action :set_rule_options, only: [:new, :create]
 
     # GET /linked_rules
+    #: () -> void
     def index
       respond_to do |format|
         format.html
@@ -23,6 +24,7 @@ module Entitybuilder
     end
 
     # GET /linked_rules/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -32,6 +34,7 @@ module Entitybuilder
     end
 
     # GET /linked_rules/new
+    #: () -> void
     def new
       @linked_rule = @parent_object.linked_rules.new
       @linked_rule.sort_order = @parent_object.linked_rules.size
@@ -52,6 +55,7 @@ module Entitybuilder
     end
 
     # GET /linked_rules/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -60,6 +64,7 @@ module Entitybuilder
     end
 
     # POST /linked_rules
+    #: () -> void
     def create
       @linked_rule = @parent_object.linked_rules.new(linked_rule_and_rule_params)
 
@@ -87,6 +92,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /linked_rules/1
+    #: () -> void
     def update
 
       lr_params =  @linked_rule.rule.can_edit?(current_user, admin_signed_in?, @linked_rule.rule.type) ? linked_rule_and_rule_params : linked_rule_params
@@ -104,6 +110,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -119,6 +126,7 @@ module Entitybuilder
     end
 
     # DELETE /linked_rules/1
+    #: () -> void
     def destroy
       @linked_rule.destroy
 

@@ -3,10 +3,12 @@ class SessionsController < ApplicationController
 
   before_action :set_scope
 
+  #: () -> void
   def new
     @account = @model.new
   end
 
+  #: () -> void
   def create
     account = @model.authenticate_by_credentials(**credentials)
     account ? sign_in_and_redirect(account) : render_failure(t("sessions.create.invalid"))
@@ -14,6 +16,7 @@ class SessionsController < ApplicationController
     render_failure(t("sessions.create.locked"))
   end
 
+  #: () -> void
   def destroy
     terminate_session(@model.name)
     redirect_to main_app.root_path, notice: t("sessions.destroy.signed_out"), status: :see_other

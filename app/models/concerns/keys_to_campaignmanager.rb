@@ -1,6 +1,7 @@
 module KeysToCampaignmanager
   extend ActiveSupport::Concern
 
+  #: (untyped, untyped, ?untyped) -> untyped
   def can_show?(current_user, is_admin, record_type = 'Campaignmanager::Campaign')
     return true if is_admin
     return true if privacy == 'Public' && record_type != 'Activeplay::Campaign'
@@ -19,6 +20,7 @@ module KeysToCampaignmanager
     end
   end
 
+  #: (untyped, untyped) -> bool
   def can_edit?(current_user, is_admin)
     return false if current_user.nil?
     return true if current_user.id == self.resident.user_id

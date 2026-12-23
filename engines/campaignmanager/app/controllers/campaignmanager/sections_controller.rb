@@ -9,16 +9,19 @@ module Campaignmanager
     before_action :set_section, only: [:show, :edit, :update, :destroy]
 
     # GET /sections
+    #: () -> void
     def index
       @sections = @parent_object.sections
       @section = @parent_object.sections.find(params[:section]) if params[:section].present?
     end
 
     # GET /sections/1
+    #: () -> void
     def show
     end
 
     # GET /sections/new/text
+    #: () -> void
     def new_section_type
       sort_order = 0
       sort_order = @parent_object.sections.order_sort_order.last.sort_order.to_i+1 unless @parent_object.sections.order_sort_order.last.nil?
@@ -29,10 +32,12 @@ module Campaignmanager
     end
 
     # GET /sections/1/edit
+    #: () -> void
     def edit
     end
 
     # POST /sections
+    #: () -> void
     def create
       @section = @parent_object.sections.new(section_params)
 
@@ -50,6 +55,7 @@ module Campaignmanager
     end
 
     # PATCH/PUT /sections/1
+    #: () -> void
     def update
       respond_to do |format|
         if @section.update(section_params)
@@ -64,6 +70,7 @@ module Campaignmanager
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -79,6 +86,7 @@ module Campaignmanager
     end
 
     # DELETE /sections/1
+    #: () -> void
     def destroy
       @section.destroy
 

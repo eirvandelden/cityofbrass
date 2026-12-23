@@ -7,6 +7,7 @@ module Entitybuilder
     before_action :check_authorization
 
     # DELETE /campaign_joins/1
+    #: () -> void
     def destroy
       @campaign_join.destroy
 

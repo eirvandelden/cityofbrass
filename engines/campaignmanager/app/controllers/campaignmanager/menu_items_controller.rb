@@ -8,15 +8,18 @@ module Campaignmanager
     before_action :set_menu_item, only: [ :show, :edit, :update, :destroy ]
 
     # GET /menu_items
+    #: () -> void
     def index
       @menu_items = @parent_object.menu_items
     end
 
     # GET /menu_items/1
+    #: () -> void
     def show
     end
 
     # GET /menu_items/new
+    #: () -> void
     def new
       sort_order = 0
       sort_order = @parent_object.menu_items.order_sort_order.last.sort_order.to_i + 1 unless @parent_object.menu_items.order_sort_order.last.nil?
@@ -26,10 +29,12 @@ module Campaignmanager
     end
 
     # GET /menu_items/1/edit
+    #: () -> void
     def edit
     end
 
     # POST /menu_items
+    #: () -> void
     def create
       @menu_item = @parent_object.menu_items.new(menu_item_params)
 
@@ -45,6 +50,7 @@ module Campaignmanager
     end
 
     # PATCH/PUT /menu_items/1
+    #: () -> void
     def update
       respond_to do |format|
         if @menu_item.update(menu_item_params)
@@ -57,6 +63,7 @@ module Campaignmanager
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -70,6 +77,7 @@ module Campaignmanager
     end
 
     # DELETE /menu_items/1
+    #: () -> void
     def destroy
       @menu_item.destroy
 

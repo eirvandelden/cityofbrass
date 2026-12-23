@@ -2,10 +2,12 @@ module Importer
   class PreviewsController < Importer::ApplicationController
     helper Importer::ImportsHelper
 
+    #: () -> void
     def new
       @preview = Preview.new(mode: Preview::RESIDENT_CONTENT, source: Preview::GAME_MASTER_5_XML)
     end
 
+    #: () -> void
     def create
       @preview = Preview.new(preview_params)
       @preview.mode = Preview::RESIDENT_CONTENT
@@ -20,10 +22,12 @@ module Importer
       end
     end
 
+    #: () -> void
     def show
       @preview = current_user.resident.importer_previews.find(params[:id])
     end
 
+    #: () -> void
     def update
       @preview = current_user.resident.importer_previews.find(params[:id])
       if @preview.update(preview_params)
@@ -33,6 +37,7 @@ module Importer
       end
     end
 
+    #: () -> void
     def destroy
       current_user.resident.importer_previews.find(params[:id]).destroy
       redirect_to new_preview_path

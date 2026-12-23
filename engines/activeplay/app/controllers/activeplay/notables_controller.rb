@@ -8,15 +8,18 @@ module Activeplay
     before_action :set_entities, only: [:new, :create]
 
     # GET /notables
+    #: () -> void
     def index
       @notables = @virtual_table.notables
     end
 
     # GET /notables/1
+    #: () -> void
     def show
     end
 
     # GET /notables/new
+    #: () -> void
     def new
       sort_order = 0
       sort_order = @virtual_table.notables.order_sort_order.last.sort_order.to_i+1 unless @virtual_table.notables.order_sort_order.last.nil?
@@ -26,10 +29,12 @@ module Activeplay
     end
 
     # GET /notables/1/edit
+    #: () -> void
     def edit
     end
 
     # POST /notables
+    #: () -> void
     def create
       @notable = @virtual_table.notables.new(notable_params)
 
@@ -49,6 +54,7 @@ module Activeplay
     end
 
     # PATCH/PUT /notables/1
+    #: () -> void
     def update
       respond_to do |format|
         if @notable.update(notable_params)
@@ -65,6 +71,7 @@ module Activeplay
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @virtual_table.update(entity_params)
@@ -82,6 +89,7 @@ module Activeplay
     end
 
     # DELETE /notables/1
+    #: () -> void
     def destroy
       @notable.destroy
       set_notables

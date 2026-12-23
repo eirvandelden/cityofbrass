@@ -5,6 +5,7 @@ module JsonArrayColumns
   extend ActiveSupport::Concern
 
   class_methods do
+    #: (*untyped) -> untyped
     def json_array_column(*columns)
       columns.each do |column|
         define_method(column) do
@@ -17,10 +18,12 @@ module JsonArrayColumns
       end
     end
 
+    #: (untyped, untyped) -> untyped
     def json_array_contains_any(column, values)
       json_array_scope(column, values, joiner: " OR ", fallback: none)
     end
 
+    #: (untyped, untyped) -> untyped
     def json_array_contains_all(column, values)
       json_array_scope(column, values, joiner: " AND ", fallback: all)
     end

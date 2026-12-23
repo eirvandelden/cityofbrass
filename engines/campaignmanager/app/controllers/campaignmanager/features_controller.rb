@@ -9,15 +9,18 @@ module Campaignmanager
     before_action :set_feature, only: [:show, :edit, :update, :destroy]
 
     # GET /features
+    #: () -> void
     def index
       @features = @parent_object.features
     end
 
     # GET /features/1
+    #: () -> void
     def show
     end
 
     # GET /features/new/text
+    #: () -> void
     def new_feature_type
       sort_order = 0
       sort_order = @parent_object.features.order_sort_order.last.sort_order.to_i+1 unless @parent_object.features.order_sort_order.last.nil?
@@ -28,10 +31,12 @@ module Campaignmanager
     end
 
     # GET /features/1/edit
+    #: () -> void
     def edit
     end
 
     # POST /features
+    #: () -> void
     def create
       @feature = @parent_object.features.new(feature_params)
 
@@ -49,6 +54,7 @@ module Campaignmanager
     end
 
     # PATCH/PUT /features/1
+    #: () -> void
     def update
       respond_to do |format|
         if @feature.update(feature_params)
@@ -63,6 +69,7 @@ module Campaignmanager
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -78,6 +85,7 @@ module Campaignmanager
     end
 
     # DELETE /features/1
+    #: () -> void
     def destroy
       @feature.destroy
 

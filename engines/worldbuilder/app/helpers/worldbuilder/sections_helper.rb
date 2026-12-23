@@ -1,5 +1,6 @@
 module Worldbuilder
   module SectionsHelper
+    #: () -> untyped
     def wb_section_text_style_options
       section_options = [
         ['Paragraph', 'paragraph'],
@@ -9,6 +10,7 @@ module Worldbuilder
       ]
     end
 
+    #: () -> untyped
     def wb_section_list_style_options
       section_options = [
         ['Blocks', 'blocks'],

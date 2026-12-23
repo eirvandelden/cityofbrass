@@ -22,6 +22,7 @@ module Entitybuilder
 
     before_validation :nil_if_blank
 
+    #: (untyped, untyped, untyped) -> untyped
     def calculated_bonus(ability_scores, all_modifiers, all_base_values)
       if self.bonus.present?
           return self.bonus
@@ -50,6 +51,7 @@ module Entitybuilder
       end
     end
 
+    #: (untyped) -> untyped
     def core_ability_score(core_rules)
       return CoreRules::Entity.core_skills(core_rules).select{ |v| v['name'] == name }.map { |m| m['ability_score'] }
     end

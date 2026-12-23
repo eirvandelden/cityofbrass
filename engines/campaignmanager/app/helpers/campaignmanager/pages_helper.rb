@@ -1,5 +1,6 @@
 module Campaignmanager
   module PagesHelper
+    #: (untyped) -> untyped
     def cm_icon_for(type)
       icons = [
         ['fa fa-file-text-o','Page'],

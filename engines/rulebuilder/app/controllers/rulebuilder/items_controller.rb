@@ -4,6 +4,7 @@ module Rulebuilder
   class ItemsController < ApplicationController
 
     # GET /items
+    #: () -> void
     def index
       if (current_user.is_free?) && (@type.include?"Resident")
         @sub = "#{current_user.resident.resident_items.count} / #{Quota.limit(current_user, @type)}"
@@ -16,6 +17,7 @@ module Rulebuilder
     end
 
     # GET /items/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -25,6 +27,7 @@ module Rulebuilder
     end
 
     # GET /items/new
+    #: () -> void
     def new
       @item = klass.new
       @item.resident_id = current_user.resident.id
@@ -38,6 +41,7 @@ module Rulebuilder
     end
 
     # GET /items/1/edit
+    #: () -> void
     def edit
       @item.build_gallery_image_join if @item.gallery_image_join.nil?
 
@@ -48,6 +52,7 @@ module Rulebuilder
     end
 
     # POST /items
+    #: () -> void
     def create
       @item = klass.new (item_params)
       @item.resident_id = current_user.resident.id
@@ -67,6 +72,7 @@ module Rulebuilder
     end
 
     # PATCH/PUT /items/1
+    #: () -> void
     def update
       respond_to do |format|
         if @item.update(item_params)
@@ -82,10 +88,12 @@ module Rulebuilder
     end
 
     # GET /items/1/:options
+    #: () -> void
     def options
     end
 
     # DELETE /items/1
+    #: () -> void
     def destroy
       @item.destroy
       respond_to do |format|

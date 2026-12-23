@@ -4,6 +4,7 @@ module Report
   class CampaignmanagerSnapshotsController < ApplicationController
 
     # GET /resident_snapshots
+    #: () -> void
     def index
       @paid_counts = {}
       @paid_counts[:campaigns] = Campaignmanager::Campaign.joins(:user).where("users.status in (?)", ['active']).count

@@ -1,6 +1,7 @@
 module Entitybuilder
   module AttackProfileHelper
 
+    #: (untyped, untyped, untyped, untyped, untyped) -> untyped
     def attack_display_profile(core_rules, attack, ability_scores, all_modifiers, all_base_values)
       begin
         # get all of the calculated bonuses
@@ -46,18 +47,22 @@ module Entitybuilder
       end
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def format_attack_profile(name, dice, bonus)
       return "<strong>#{name}</strong> #{dice}#{bonus}"
     end
 
+    #: (untyped) -> untyped
     def format_damage_profile(damage)
       return (damage.size > 0) ? " <span class='nowrap'>( #{damage.join(" / ")} )</span>" : ""
     end
 
+    #: (untyped, untyped) -> untyped
     def format_critical_profile(dice, bonus)
       return (dice.present? || bonus.present?) ? " <span class='nowrap'>[ <span class='color-c5'>Critical</span> #{dice}#{bonus} ]</span>" : ""
     end
 
+    #: (untyped, untyped, untyped) -> untyped
     def format_special_profile(name, dice, bonus)
       return ((name.present? and name != "Special") || dice.present? || bonus.present?) ?  " <span class='nowrap'>[ <span class='color-c5'>#{name}</span> #{dice}#{bonus} ]</span>" : ""
     end

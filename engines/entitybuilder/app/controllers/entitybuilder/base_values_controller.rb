@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /base_values
+    #: () -> void
     def index
       @base_values = @parent_object.base_values
 
@@ -20,6 +21,7 @@ module Entitybuilder
     end
 
     # GET /base_values/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -28,6 +30,7 @@ module Entitybuilder
     end
 
     # GET /base_values/new
+    #: () -> void
     def new
       @base_value = @parent_object.base_values.new
       @base_value.sort_order = @parent_object.base_values.size
@@ -40,6 +43,7 @@ module Entitybuilder
     end
 
     # GET /base_values/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -48,6 +52,7 @@ module Entitybuilder
     end
 
     # POST /base_values
+    #: () -> void
     def create
       @base_value = @parent_object.base_values.new(base_value_params)
 
@@ -65,6 +70,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /base_values/1
+    #: () -> void
     def update
       respond_to do |format|
         if @base_value.update(base_value_params)
@@ -79,6 +85,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -94,6 +101,7 @@ module Entitybuilder
     end
 
     # DELETE /base_values/1
+    #: () -> void
     def destroy
       @base_value.destroy
 

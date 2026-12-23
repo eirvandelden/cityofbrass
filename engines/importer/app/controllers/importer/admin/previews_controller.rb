@@ -1,10 +1,12 @@
 module Importer
   module Admin
     class PreviewsController < Admin::ApplicationController
+      #: () -> void
       def new
         @preview = Preview.new(mode: Preview::ADMIN_STOCK, source: Preview::GAME_MASTER_5_XML)
       end
 
+    #: () -> void
     def create
       @preview = Preview.new(preview_params)
       @preview.mode = Preview::ADMIN_STOCK
@@ -18,10 +20,12 @@ module Importer
       end
     end
 
+      #: () -> void
       def show
         @preview = Preview.admin_stock.find(params[:id])
       end
 
+      #: () -> void
       def update
         @preview = Preview.admin_stock.find(params[:id])
         if @preview.update(preview_params)
@@ -31,6 +35,7 @@ module Importer
         end
       end
 
+      #: () -> void
       def destroy
         Preview.admin_stock.find(params[:id]).destroy
         redirect_to main_app.new_admin_importer_preview_path

@@ -1,6 +1,7 @@
 module Campaignmanager
   module CampaignsHelper
 
+    #: (untyped) -> untyped
     def cm_new_activeplay_virtual_table(campaign)
 
       ActiveRecord::Base.transaction do

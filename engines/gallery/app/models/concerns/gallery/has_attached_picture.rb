@@ -16,24 +16,29 @@ module Gallery
     end
 
     class_methods do
+      #: () -> untyped
       def max_file_size
         2.megabytes
       end
 
+      #: () -> untyped
       def total_byte_size
         joins(file_attachment: :blob).sum("active_storage_blobs.byte_size")
       end
     end
 
+    #: () -> bool
     def file_attached?
       file.attached?
     end
 
+    #: (untyped) -> untyped
     def file_url(style)
       segment = Gallery::Image::ATTACHMENT_SEGMENTS.key(self.class.name)
       Rails.application.routes.url_helpers.attachment_file_path("gallery/#{segment}/#{id}/#{style}")
     end
 
+    #: () -> untyped
     def file_size
       return "0.0 KB" unless file.attached?
 

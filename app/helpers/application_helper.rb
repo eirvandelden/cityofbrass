@@ -1,14 +1,17 @@
 module ApplicationHelper
 
+  #: (untyped) -> String
   def tooltip_helper(tooltip)
     return "<span data-tooltip aria-haspopup='true' class='has-tip question-mark' title=\"#{tooltip}\"><i class='fa fa-question-circle'></i></span>".html_safe
   end
 
+  #: (untyped) -> String
   def name_scrubber(name)
     scrubbed = name.gsub(/[^0-9A-Za-z \-\(\)\[\]\']/, ' ')
     return scrubbed
   end
 
+  #: (untyped, untyped) -> bool
   def can_add(user, type)
     return false if user.nil?
     return true if type.include?"Resident"
@@ -16,52 +19,64 @@ module ApplicationHelper
     false
   end
 
+  #: (untyped) -> untyped
   def route_target(record)
     [ @route_namespace, record ].compact
   end
 
+  #: (untyped) -> untyped
   def route_path(record)
     polymorphic_path(route_target(record))
   end
 
+  #: (untyped) -> untyped
   def edit_route_path(record)
     edit_polymorphic_path(route_target(record))
   end
 
+  #: (untyped, untyped) -> untyped
   def route_child_path(record, route_name)
     polymorphic_path(route_child_target(record, route_name))
   end
 
+  #: (untyped, untyped) -> untyped
   def new_route_child_path(record, route_name)
     new_polymorphic_path(route_child_target(record, route_name))
   end
 
+  #: (untyped) -> untyped
   def route_collection_path(route_name)
     polymorphic_path(namespaced_route_name(route_name))
   end
 
+  #: (untyped) -> untyped
   def new_route_collection_path(route_name)
     new_polymorphic_path(namespaced_route_name(route_name))
   end
 
+  #: (untyped) -> untyped
   def namespaced_route_name(route_name)
     [ @route_namespace, route_name ].compact.join("_")
   end
 
+  #: (untyped, untyped) -> untyped
   def route_child_target(record, route_name)
     [ @route_namespace, record, route_name ].compact
   end
 
+  #: (untyped, ?untyped, ?untyped) -> untyped
   def active_menu_item(menu_item, page=nil, menu_link=nil)
     return 'active' if !page.nil? && menu_item.id==page.menu_item_id
     return 'active' if current_page?(menu_link)
     return nil
   end
 
+  #: (untyped) -> untyped
   def type_split(type)
     return type.tableize.titleize.split(' ')
   end
 
+  #: (untyped) -> untyped
   def full_title(page_title)
     base_title = "City of Brass"
     if page_title.empty?
@@ -71,18 +86,22 @@ module ApplicationHelper
     end
   end
 
+  #: (untyped, untyped) -> untyped
   def city_path(parent, page)
     send "#{parent.class.to_s.demodulize.underscore}_#{page.class.to_s.demodulize.underscore}_path", parent, page
   end
 
+  #: (untyped, untyped) -> untyped
   def edit_city_path(parent, page)
     send "edit_#{parent.class.to_s.demodulize.underscore}_#{page.class.to_s.demodulize.underscore}_path", parent, page
   end
 
+  #: (untyped, untyped) -> untyped
   def new_city_path(parent, page_type)
     send "new_#{parent.class.to_s.demodulize.underscore}_#{page_type}_path", parent
   end
 
+  #: (untyped, ?untyped) -> untyped
   def tcob_path(record, link_type = "slug")
     begin
       base_link = record.class.to_s.underscore
@@ -126,10 +145,12 @@ module ApplicationHelper
     end
   end
 
+  #: (untyped) -> untyped
   def edit_tcob_path(record)
     return "#{tcob_path(record, 'id')}/edit"
   end
 
+  #: (untyped, untyped, untyped) -> untyped
   def nested_resource_form_path(parent, record, collection)
     collection_path = "#{tcob_path(parent, 'id')}/#{collection}"
     return collection_path unless record.persisted?
@@ -137,6 +158,7 @@ module ApplicationHelper
     "#{collection_path}/#{record.id}"
   end
 
+  #: (untyped) -> untyped
   def tcob_sentence(list)
     begin
       buildlist = []
@@ -154,10 +176,12 @@ module ApplicationHelper
     end
   end
 
+  #: (untyped) -> untyped
   def visible_records(records)
     Array(records).select { |record| visible_record?(record) }
   end
 
+  #: (untyped) -> untyped
   def visible_record?(record)
     return true unless record.respond_to?(:can_show?)
     return true if record.class.respond_to?(:column_names) && record.class.column_names.exclude?('privacy')
@@ -167,35 +191,42 @@ module ApplicationHelper
     record.can_show?(current_user, admin_signed_in?)
   end
 
+  #: (untyped) -> untyped
   def visible_notables(list)
     Array(list).select { |record| record.entity.blank? || visible_record?(record.entity) }
   end
 
+  #: (untyped) -> untyped
   def visible_inventory_items(inventory_items)
     Array(inventory_items).select { |inventory_item| visible_record?(inventory_item.item) }
   end
 
+  #: (untyped) -> untyped
   def notable_link(record)
     return record.name if record.entity.blank?
 
     link_to record.name, notable_entity_path(record), "data-reveal-id" => "showModal", remote: true
   end
 
+  #: (untyped) -> untyped
   def notable_entity_path(record)
     return "#{entitybuilder.polymorphic_path(record.entity)}/profile" if notable_profile_link?(record)
 
     entitybuilder.polymorphic_path(record.entity)
   end
 
+  #: (untyped) -> untyped
   def notable_profile_link?(record)
     record.notableable_type.include?("Storybuilder") &&
       record.entity.can_sheet?(current_user, admin_signed_in?, record.entity.type.demodulize)
   end
 
+  #: (untyped) -> untyped
   def visible_storybuilder_menu_items(menu_items)
     Array(menu_items).select { |menu_item| visible_storybuilder_menu_item?(menu_item) }
   end
 
+  #: (untyped) -> untyped
   def visible_storybuilder_menu_item?(menu_item)
     join = Storybuilder::MenuItemJoin.find_by(menu_item_id: menu_item.id)
     return true if join.blank? || join.menu_item_joinable.blank?
@@ -203,6 +234,7 @@ module ApplicationHelper
     visible_record?(join.menu_item_joinable)
   end
 
+  #: (untyped) -> untyped
   def notable_sentence(list)
     begin
       buildlist = []
@@ -218,6 +250,7 @@ module ApplicationHelper
   end
 
 # ==== REDCARPET GEM ===== #
+  #: (untyped) -> untyped
   def markdown(text)
     markdown = Redcarpet::Markdown.new(Redcarpet::Render::HTML,
       :filter_html => true,
@@ -231,6 +264,7 @@ module ApplicationHelper
   end
 
 # ===== BREAD CRUMBS ===== #
+  #: (untyped) -> untyped
   def breadcrumb_str options
     items = []
     if(options.size !=0 )
@@ -257,6 +291,7 @@ module ApplicationHelper
     items.join("").html_safe
   end
 
+  #: (untyped) -> untyped
   def breadcrumb options
     content_tag(:ul, breadcrumb_str(options), :class => "breadcrumbs")
   end

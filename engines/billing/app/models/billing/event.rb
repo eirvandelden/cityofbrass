@@ -6,10 +6,12 @@ module Billing
 
     validates :stripe_event_token, presence: true, uniqueness: true
 
+    #: (untyped) -> untyped
     def self.search(search)
       joins(:user).where("stripe_event_token like ? or users.email like ?", "%#{search}%", "%#{search}%")
     end
 
+    #: (untyped, untyped) -> untyped
     def save_stripe_event(stripe_event, user)
       begin
         existing_event_id = Event.where(stripe_event_token: stripe_event.id).pluck(:id)

@@ -11,6 +11,7 @@ module Entitybuilder
     validates :quantity, presence: true, numericality: { only_integer: true, greater_than: -1000000, less_than: 1000000 }
     validates :detail, length: { maximum: 40 }
 
+    #: () -> untyped
     def name
       return item.name
     end

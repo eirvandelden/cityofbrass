@@ -1,4 +1,5 @@
 class ScrollsController < ApplicationController
+  #: () -> void
   def home
     if user_signed_in?
       if current_user.active?
@@ -17,12 +18,15 @@ class ScrollsController < ApplicationController
     @account_faq = Support::CoreFaq.joins(:faq).active.find_by_core_item('Home Account')
   end
 
+  #: () -> void
   def terms_of_service
   end
 
+  #: () -> void
   def privacy_policy
   end
 
+  #: () -> void
   def license
     license = params[:license]
     logger.info(license)
@@ -31,6 +35,7 @@ class ScrollsController < ApplicationController
     end
   end
 
+  #: () -> void
   def hastur
   end
 end

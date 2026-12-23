@@ -8,10 +8,12 @@ module Entitybuilder
     before_action :check_monster_buildable
 
     # GET /creatures/1/monster_build/edit
+    #: () -> void
     def edit
     end
 
     # PATCH /creatures/1/monster_build
+    #: () -> void
     def update
       if @parent_object.rebuild_monster(input_params) && @parent_object.store_monster_values(value_params)
         redirect_to edit_polymorphic_path([ @parent_object, :monster_build ]),

@@ -1,5 +1,6 @@
 module Support
   module CoreFaqsHelper
+    #: () -> untyped
     def core_faq_list
       list = [
         'Resident New',
@@ -56,6 +57,7 @@ module Support
       ]
     end
 
+    #: () -> untyped
     def missing_core_items
       current_core_items = CoreFaq.pluck(:core_item)
       return core_faq_list.reject { |d| current_core_items.include?(d) }

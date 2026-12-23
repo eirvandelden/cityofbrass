@@ -3,10 +3,12 @@ require "uri"
 class AssumeLocalHttpsProxy
   LOCALHOST_SUFFIX = ".localhost"
 
+  #: (untyped) -> void
   def initialize(app)
     @app = app
   end
 
+  #: (untyped) -> untyped
   def call(env)
     assume_https(env) if matching_https_localhost_origin?(env)
 

@@ -1,6 +1,7 @@
 module KeysToStorybuilder
   extend ActiveSupport::Concern
 
+  #: (untyped, untyped, ?untyped) -> untyped
   def can_show?(current_user, is_admin, record_type = nil)
     return true if privacy == 'Public'
     return false if current_user.nil?
@@ -10,6 +11,7 @@ module KeysToStorybuilder
     return is_admin
   end
 
+  #: (untyped, untyped, untyped) -> untyped
   def can_edit?(current_user, is_admin, record_type)
     return false if current_user.nil?
     if record_type.present?

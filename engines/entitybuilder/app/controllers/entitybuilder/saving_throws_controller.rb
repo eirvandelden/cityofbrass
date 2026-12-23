@@ -10,6 +10,7 @@ module Entitybuilder
     before_action :set_core_faq, only: [:index, :create, :update]
 
     # GET /saving_throws
+    #: () -> void
     def index
       @saving_throws = @parent_object.saving_throws
       respond_to do |format|
@@ -19,6 +20,7 @@ module Entitybuilder
     end
 
     # GET /saving_throws/1
+    #: () -> void
     def show
       respond_to do |format|
         format.html
@@ -27,6 +29,7 @@ module Entitybuilder
     end
 
     # GET /saving_throws/new
+    #: () -> void
     def new
       @saving_throw = @parent_object.saving_throws.new
       @saving_throw.sort_order = @parent_object.saving_throws.size
@@ -39,6 +42,7 @@ module Entitybuilder
     end
 
     # GET /saving_throws/1/edit
+    #: () -> void
     def edit
       respond_to do |format|
           format.html
@@ -47,6 +51,7 @@ module Entitybuilder
     end
 
     # POST /saving_throws
+    #: () -> void
     def create
       @saving_throw = @parent_object.saving_throws.new(saving_throw_params)
       respond_to do |format|
@@ -63,6 +68,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /saving_throws/1
+    #: () -> void
     def update
       respond_to do |format|
         if @saving_throw.update(saving_throw_params)
@@ -77,6 +83,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -92,6 +99,7 @@ module Entitybuilder
     end
 
     # DELETE /saving_throws/1
+    #: () -> void
     def destroy
       @saving_throw.destroy
 

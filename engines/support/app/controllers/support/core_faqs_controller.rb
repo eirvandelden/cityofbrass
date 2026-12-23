@@ -5,20 +5,25 @@ module Support
     before_action :authenticate_admin!, except: [:show]
     before_action :set_core_faq, only: [:show, :edit, :update, :destroy]
 
+    #: () -> void
     def index
       @core_faqs = CoreFaq.order_core_item.page(params[:page]).per(100)
     end
 
+    #: () -> void
     def new
       @core_faq = CoreFaq.new
     end
 
+    #: () -> void
     def show
     end
 
+    #: () -> void
     def edit
     end
 
+    #: () -> void
     def create
       @core_faq = CoreFaq.new(core_faq_params)
       respond_to do |format|
@@ -30,6 +35,7 @@ module Support
       end
     end
 
+    #: () -> void
     def update
       respond_to do |format|
         if @core_faq.update(core_faq_params)
@@ -40,6 +46,7 @@ module Support
       end
     end
 
+    #: () -> void
     def destroy
       respond_to do |format|
         if @core_faq.destroy

@@ -9,15 +9,18 @@ module Entitybuilder
     before_action :set_entities, only: [:new, :create]
 
     # GET /notables
+    #: () -> void
     def index
       @notables = @parent_object.notables
     end
 
     # GET /notables/1
+    #: () -> void
     def show
     end
 
     # GET /notables/new
+    #: () -> void
     def new
       sort_order = 0
       sort_order = @parent_object.notables.order_sort_order.last.sort_order.to_i+1 unless @parent_object.notables.order_sort_order.last.nil?
@@ -27,10 +30,12 @@ module Entitybuilder
     end
 
     # GET /notables/1/edit
+    #: () -> void
     def edit
     end
 
     # POST /notables
+    #: () -> void
     def create
       @notable = @parent_object.notables.new(notable_params)
 
@@ -49,6 +54,7 @@ module Entitybuilder
     end
 
     # PATCH/PUT /notables/1
+    #: () -> void
     def update
       respond_to do |format|
         if @notable.update(notable_params)
@@ -64,6 +70,7 @@ module Entitybuilder
       end
     end
 
+    #: () -> void
     def update_list
       respond_to do |format|
         if @parent_object.update(entity_params)
@@ -81,6 +88,7 @@ module Entitybuilder
     end
 
     # DELETE /notables/1
+    #: () -> void
     def destroy
       @notable.destroy
       set_notables

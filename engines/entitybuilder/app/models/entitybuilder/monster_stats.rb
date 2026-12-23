@@ -1,7 +1,12 @@
 module Entitybuilder
   # The 4e "Monster Manual 3 on a business card" numbers. See docs/4e-business-card.md
   # and docs/4e-xp-tables.md.
-  class MonsterStats < Data.define(:level, :role, :group, :defense_bonuses)
+  class MonsterStats < Data.define(
+    :level,           #: Integer
+    :role,            #: String
+    :group,           #: String
+    :defense_bonuses  #: untyped
+  )
     ROLES = %w[Artillery Brute Controller Lurker Skirmisher Soldier].freeze
     GROUPS = %w[Minion Standard Elite Solo].freeze
     DEFENSES = %w[Fortitude Reflex Will].freeze
@@ -32,24 +37,34 @@ module Entitybuilder
 
     USAGE_FACTOR = { at_will: 1r, encounter: 5r / 4 }.freeze
 
+    #: (level: untyped, **untyped) -> void
     def initialize(level:, **rest)
       raise ArgumentError, "level #{level.inspect} is outside #{LEVELS}" unless LEVELS.cover?(level)
 
       super
     end
 
+    #: () -> untyped
     def armor_class
       14 + level + ARMOR_CLASS_ROLE[role] + GROUP_BONUS.fetch(group, 0)
     end
 
+    #: () -> untyped
     def fortitude = defense("Fortitude")
+
+    #: () -> untyped
     def reflex = defense("Reflex")
+
+    #: () -> untyped
     def will = defense("Will")
 
+    #: () -> untyped
     def attack_bonus = 5 + level
 
+    #: () -> untyped
     def average_damage = 8 + level
 
+    #: () -> untyped
     def hit_points
       return 1 if group == "Minion"
 
@@ -57,22 +72,28 @@ module Entitybuilder
       (base + per_level * level) * HIT_POINT_FACTOR.fetch(group, 1)
     end
 
+    #: () -> untyped
     def saving_throw_bonus = SAVING_THROWS.fetch(group, 0)
 
+    #: () -> untyped
     def action_points = ACTION_POINTS.fetch(group, 0)
 
+    #: () -> untyped
     def initiative_base = level / 2 + INITIATIVE_ROLE[role]
 
+    #: () -> untyped
     def experience
       return MINION_XP[level - 1] if group == "Minion"
 
       STANDARD_XP[level - 1] * XP_FACTOR.fetch(group, 1)
     end
 
+    #: () -> untyped
     def role_label
       group == "Standard" ? role : "#{group} #{role}"
     end
 
+    #: (usage: untyped, multi_target: untyped) -> untyped
     def power_damage(usage:, multi_target:)
       factor = USAGE_FACTOR.fetch(usage) * (multi_target ? 3r / 4 : 1r)
       factor *= 5r / 4 if role == "Brute"

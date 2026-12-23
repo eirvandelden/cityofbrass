@@ -9,6 +9,7 @@ module Support
 
     # GET /faqs
     # GET /faqs.json
+    #: () -> void
     def index
       @faqs = Faq.all
       @faqs = @faqs.sort_by{ |f| [f.topic.downcase, f.question.downcase] }
@@ -16,20 +17,24 @@ module Support
 
     # GET /faqs/1
     # GET /faqs/1.json
+    #: () -> void
     def show
     end
 
     # GET /faqs/new
+    #: () -> void
     def new
       @faq = Faq.new
     end
 
     # GET /faqs/1/edit
+    #: () -> void
     def edit
     end
 
     # POST /faqs
     # POST /faqs.json
+    #: () -> void
     def create
       @faq = Faq.new(faq_params)
 
@@ -44,6 +49,7 @@ module Support
 
     # PATCH/PUT /faqs/1
     # PATCH/PUT /faqs/1.json
+    #: () -> void
     def update
       respond_to do |format|
         if @faq.update(faq_params)
@@ -56,6 +62,7 @@ module Support
 
     # DELETE /faqs/1
     # DELETE /faqs/1.json
+    #: () -> void
     def destroy
       @faq.destroy
       respond_to do |format|
