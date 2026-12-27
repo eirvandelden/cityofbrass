@@ -1,6 +1,6 @@
 # Plan: Keep every locale's translations after a jobs dashboard request
 
-Author: Claude (for Etienne van Delden). Status: accepted (2026-12-24). Type: bugfix. Delivery: autonomous. Codex: no.
+Author: Claude (for Etienne van Delden). Status: accepted (2026-12-27). Type: bugfix. Delivery: autonomous. Codex: no.
 
 ## Problem
 
@@ -27,16 +27,18 @@ A `/jobs` request never narrows which locales the app has loaded. Every Dutch an
 - Admins who use `/jobs` in production: no visible change. Production already loads translations at boot, so the new callback costs one boolean check per request.
 - `main`: #178 merged `upgrade-rubocop-eirvandelden`, with the fd6b5a8 test file, on 2026-12-23. `main` now has two more test files than fd6b5a8, so seed 60392 gives a different order there; the plan claims nothing about that order. The guard and the `/jobs` fix hold for every order.
 - Developers and agents that run `bundle-audit` (locally and as delivery evidence; CI and `lefthook.yml` do not run it): `bootsnap` moves from 1.26.1 to 1.27.1, which clears GHSA-g89x-j74c-fw84 from the audit. The app has no runtime exposure: `Bundler.require` loads the library at every boot, but no file calls `Bootsnap.setup`, so no process enables or reads a bootsnap cache. The Docker build's `bootsnap precompile` step, the only place that writes one, starts from an empty cache (`.dockerignore` excludes `/tmp/*`), so the update changes no behaviour there either: it only clears the audit.
+- Everyone who reaches the app over HTTP, production included: `puma` 7.2.3 to 7.2.4 or a later 7.2 patch, which clears five advisories (GHSA-r3wq-wqc8-m4pv, GHSA-rhp6-mwcq-4p4c, GHSA-9v95-fm6g-2gj5, GHSA-w67v-xw8r-x55m, GHSA-7q89-p6pc-544r). `puma` serves the app (`Procfile`, `Dockerfile` `CMD`, both with `-C config/puma.rb`) and serves the system tests as Capybara's default server. `config/puma.rb` sets no `ssl://` bind, no control app and no `log_requests`, so three of the five fixes (TLS options of a `localhost` cert bind, control server backtraces, `REMOTE_USER` escaping in the request log) do not change this app's behaviour; the error log escaping and the absolute-form request path fixes do.
+- Every process that boots the app, production included: `rdoc` 8.1.0 to 8.2.0 or later within 8.x, which clears two Medium advisories in its preview and `ri` servers. `rdoc` is transitive through `irb` (`>= 4.0.0`) and `sdoc` (`>= 5.0`), but it loads at every boot: `gem "sdoc"` sits in the default group without `require: false`, `Bundler.require` requires `sdoc`, and `sdoc` requires `rdoc` (checked: `bin/rails runner` lists `rdoc-8.1.0/lib/rdoc.rb` in `$LOADED_FEATURES`). The app starts neither vulnerable server.
 
 ## Constraints
 
 - Fix the leak at its source. Never skip, delete or weaken a test. Never pin a seed in CI (brainstorm decision).
 - No new dependency. `mission_control-jobs` stays at 1.3.1, its latest release.
-- One gem update, and only this one: `bootsnap` 1.26.1 to 1.27.1 or later, through `bundle update bootsnap --conservative --minor`, in one commit that changes only `Gemfile.lock`. If Bundler moves any other gem, or needs a major version, stop and report it as a `Decision needed:` line.
+- Three gem updates, and only these, one commit each that changes only `Gemfile.lock`: `bootsnap` 1.26.1 to 1.27.1 or later (`bundle update bootsnap --conservative --minor`, done in `6fed79b0`), `puma` 7.2.3 to 7.2.4 or a later 7.2 patch (`bundle update puma --conservative --patch`), and `rdoc` 8.1.0 to 8.2.0 or later within 8.x (`bundle update rdoc --conservative --minor`). If Bundler moves any other gem, needs a major version, or leaves a gem below its fixed version, stop and report it as a `Decision needed:` line.
 - Do not edit `config/environments/production.rb` or any deploy file.
 - The code carries no RBS inline signature. The one new production method is private, so `rubocop-eirvandelden` 1.0.0 (on `main` since #178) does not ask for one, and it does not lint `test/` for signatures. The rebased branch passes it.
 - The worktree has no `node_modules`, so asset-backed tests error before any change. Run `npm ci` once first. It installs the packages `package-lock.json` already pins and adds no dependency.
-- Approved permissions under playbook rules 8, 9, 11, 12 and 13: rule 11, the `bootsnap` update above only (Etienne, 2026-12-23). The change has no new gem, no system tool, no migration and no deploy file.
+- Approved permissions under playbook rules 8, 9, 11, 12 and 13: rule 11, the three gem updates above only: `bootsnap` (Etienne, 2026-12-23), `puma` and `rdoc` (Etienne, 2026-12-27). The change has no new gem, no system tool, no migration and no deploy file.
 
 ## In scope
 
@@ -45,6 +47,7 @@ A `/jobs` request never narrows which locales the app has loaded. Every Dutch an
 - A test-suite guard: after every test, if the translations are loaded but miss one of the app's locales, or `I18n.config` no longer offers every app locale, that test fails with its own name in the message, and the guard restores the app's config and reloads the translations so later tests are unaffected.
 - Unit tests of the guard.
 - `bootsnap` 1.26.1 to 1.27.1 in `Gemfile.lock`, so that `bundle-audit` is clean (Etienne folded it into this change, 2026-12-23).
+- `puma` 7.2.3 to 7.2.4 (or a later 7.2 patch) and `rdoc` 8.1.0 to 8.2.0 or later within 8.x in `Gemfile.lock`, for the advisories added to ruby-advisory-db after the `bootsnap` audit (Etienne folded them into this change, 2026-12-27).
 
 ## Out of scope
 
@@ -52,7 +55,7 @@ A `/jobs` request never narrows which locales the app has loaded. Every Dutch an
 - Translating the Mission Control pages: the gem renders them in English on purpose.
 - Changing `config.eager_load` or any environment file.
 - Other order-dependent failures, if any show up, unrelated to I18n.
-- Any gem update other than `bootsnap`, and any change to the `bootsnap` line in `Gemfile` or to `config/boot.rb`.
+- Any gem update other than `bootsnap`, `puma` and `rdoc`; `puma` 8.x; any change to the `Gemfile`, `config/boot.rb` or `config/puma.rb`.
 - Turning bootsnap on at boot (`require "bootsnap/setup"`), or removing the unused precompile step from the `Dockerfile` (a deploy file).
 - The `upgrade-rubocop-eirvandelden` change itself. It merged as #178 before this fix.
 
@@ -68,6 +71,7 @@ A `/jobs` request never narrows which locales the app has loaded. Every Dutch an
 - A test that leaves every app locale loaded passes the guard.
 - A fresh `bundle exec bundle-audit check --update` reports no vulnerability.
 - The app still boots, every suite stays green, and a local `bootsnap precompile app/ lib/` (the Dockerfile's step) still succeeds with `bootsnap` 1.27.1.
+- `puma`, started with `config/puma.rb` as `Procfile` starts it (bound to localhost, in the test environment), still serves the app's home page and the admin login with status 200.
 
 ## Decisions
 
@@ -76,6 +80,7 @@ A `/jobs` request never narrows which locales the app has loaded. Every Dutch an
 - Find the polluting test, then fix the leak at its source; never skip, delete or weaken a test, and never pin a seed in CI (Etienne, 2026-12-21) — the leak must stop, not be hidden.
 - Regression proof: the failing seed passes, plus a test or helper that fails if the locale leaks again (Etienne, 2026-12-21) — so the fix cannot silently regress.
 - Fold the `bootsnap` advisory fix into this change and approve the update under rule 11: one commit, `bundle update bootsnap --conservative --minor`, to 1.27.1 or later; any other gem that moves, or a major version, is a `Decision needed:` (Etienne, 2026-12-23) — after #178 fixed seven advisories, `bundle-audit` still failed on `bootsnap` 1.26.1 (GHSA-g89x-j74c-fw84), and delivery needs a clean audit.
+- Fold the `puma` and `rdoc` advisory fixes into this change and approve both under rule 11: one commit per gem, `bundle update puma --conservative --patch` (stay on 7.x, 7.2.4 or later) and `bundle update rdoc --conservative --minor` (8.2.0 or later); any other gem that moves, or a major version, is a `Decision needed:` (Etienne, 2026-12-27) — after the `bootsnap` update, `bundle-audit` failed on advisories added to ruby-advisory-db after the `bootsnap` audit (puma on 2026-12-25, rdoc on 2026-12-23) against `puma` 7.2.3 and `rdoc` 8.1.0.
 
 ## Open questions
 
@@ -263,6 +268,8 @@ Not checked: cityofbrass declined Steep and rbs_rails (out of scope in the upgra
 - `config.mission_control.jobs.base_controller_class = "MissionControlController"` in `config/application.rb`. Read, not changed.
 - i18n 1.15.2: `I18n.eager_load!`, `I18n.reload!`, `I18n::Backend::Simple#initialized?`, `#available_locales`, `#store_translations`.
 - `bootsnap`: `Gemfile` lists it as `gem "bootsnap", ">= 1.4.4"`, so `Bundler.require` loads the library, but `config/boot.rb` requires only `bundler/setup` and `logger`, and no file calls `Bootsnap.setup`. The `Dockerfile` runs `bundle exec bootsnap precompile app/ lib/` (line 43), which writes a cache that nothing reads. Loading the library at boot loads `bootsnap/compile_cache` and `bootsnap/load_path_cache` but enables neither. Read, not changed. 1.27.1 keeps the `msgpack (~> 1.5)` requirement that 1.26.1 has, and the lock file holds `msgpack` 1.8.7.
+- `puma`: `gem "puma"` (unpinned) in `Gemfile`; `config/puma.rb` sets threads, `port`, `plugin :tmp_restart`, optional `plugin :solid_queue` and `pidfile`. 7.2.4 keeps the `nio4r (~> 2.0)` requirement; the lock file holds `nio4r` 2.7.5. Read, not changed.
+- `rdoc`: transitive through `irb` 1.18.0 (`rdoc (>= 4.0.0)`) and `sdoc` 2.6.5 (`rdoc (>= 5.0)`), and loaded at every boot through `Bundler.require` → `sdoc` → `rdoc`. 8.2.0 keeps 8.1.0's requirements (`erb`, `prism >= 1.6.0`, `rbs >= 4.0.0`, `tsort`); the lock file holds `prism` 1.9.0 and `rbs` 4.2.0. Read, not changed.
 
 ## Files that change
 
@@ -271,7 +278,7 @@ Not checked: cityofbrass declined Steep and rbs_rails (out of scope in the upgra
 - `test/translations_test_helper_test.rb` (new) — unit tests of `TranslationsTestHelper#assert_every_locale_loaded`. It sits at the root of `test/`, like `test/application_system_test_case_test.rb`, because `test/test_helper.rb` requires every file in `test/test_helpers/`.
 - `test/test_helpers/translations_test_helper.rb` (new) — the guard.
 - `test/test_helper.rb` — `include TranslationsTestHelper` in `ActiveSupport::TestCase`.
-- `Gemfile.lock` — `bootsnap` 1.26.1 to 1.27.1, nothing else.
+- `Gemfile.lock` — `bootsnap` 1.26.1 to 1.27.1, `puma` 7.2.3 to 7.2.x (x ≥ 4), `rdoc` 8.1.0 to 8.2.0 or later within 8.x, nothing else; three commits.
 
 ## Order of work
 
@@ -288,8 +295,11 @@ Not checked: cityofbrass declined Steep and rbs_rails (out of scope in the upgra
 7. Run `bin/rails test` (full suite, random seed), `bin/rails test --seed 12345` and `bin/rails test --seed 60392`. All three green: 0 failures, 0 errors, no guard failure.
 8. Run `bin/rails test:importer` once: green, no guard failure.
 9. Run `bin/rails test:system`, `bundle exec rubocop` and `bin/brakeman` (or `bundle exec brakeman`). All green.
-10. Run `bundle update bootsnap --conservative --minor`. Check `git diff Gemfile.lock`: only the `bootsnap` version (and its checksum line, if the lock file has a `CHECKSUMS` section) changes, to 1.27.1 or later. If any other gem moves, Bundler needs a major version, or `bootsnap` stays below 1.27.1 (for example from mirror lag on `gem.coop`), undo the lock file change and report a `Decision needed:` line. Run `bi` so the worktree uses the new gem. `bi` runs `bundle lock` and `bin/rails app:update:bin`, so check `git diff Gemfile.lock` and `git status` again after it: still only the `bootsnap` line in the lock file, and no new or changed file under `bin/` (revert any). Then commit `Gemfile.lock` alone.
-11. Run `bundle exec bundle-audit check --update`: no vulnerability. Run `bin/rails runner 'puts Bootsnap::VERSION'`: it boots and prints 1.27.1. Run `bundle exec bootsnap precompile --cache-dir <scratch dir> app/ lib/`, the Dockerfile's step pointed at a scratch cache directory: it exits 0. Run steps 7 to 9 again on the new lock file: all green.
+10. Done in `6fed79b0` (2026-12-27). Run `bundle update bootsnap --conservative --minor`. Check `git diff Gemfile.lock`: only the `bootsnap` version (and its checksum line, if the lock file has a `CHECKSUMS` section) changes, to 1.27.1 or later. If any other gem moves, Bundler needs a major version, or `bootsnap` stays below 1.27.1 (for example from mirror lag on `gem.coop`), undo the lock file change and report a `Decision needed:` line. Run `bi` so the worktree uses the new gem. `bi` runs `bundle lock` and `bin/rails app:update:bin`, so check `git diff Gemfile.lock` and `git status` again after it: still only the `bootsnap` line in the lock file, and no new or changed file under `bin/` (revert any). Then commit `Gemfile.lock` alone.
+11. Done on 2026-12-27, except a clean audit, which moves to step 14: `bundle-audit` then flagged `puma` and `rdoc`. Run `bundle exec bundle-audit check --update`: no vulnerability. Run `bin/rails runner 'puts Bootsnap::VERSION'`: it boots and prints 1.27.1. Run `bundle exec bootsnap precompile --cache-dir <scratch dir> app/ lib/`, the Dockerfile's step pointed at a scratch cache directory: it exits 0. Run steps 7 to 9 again on the new lock file: all green.
+12. Run `bundle update puma --conservative --patch`. Then follow step 10's checks with `puma` in place of `bootsnap`: only the `puma` line changes, to 7.2.4 or a later 7.2 patch; `bi`; the same recheck of `Gemfile.lock` and `bin/`; any other outcome is a `Decision needed:`. Commit `Gemfile.lock` alone.
+13. Run `bundle update rdoc --conservative --minor`. The same checks: only the `rdoc` line changes, to 8.2.0 or later within 8.x. Commit `Gemfile.lock` alone.
+14. Run `bundle exec bundle-audit check --update`: no vulnerability, recorded as `delivery-evidence` `bundle-audit`. Start `RAILS_ENV=test bundle exec puma -C config/puma.rb -b tcp://127.0.0.1:<free port>`, request `/` and `/admins/login` with `curl`, expect status 200 for both, then stop that process. The test environment uses the test database the suites already built, so no database command runs (the worktree has no development database, and creating one would need `db:prepare`, which loads a schema: rule 9). The `-b` bind keeps it on localhost; check with `lsof -a -p <puma pid> -nP -iTCP -sTCP:LISTEN` that this process listens on `127.0.0.1` only (the test database keeps fixture logins, so the bind is the safeguard); record it as `delivery-evidence` `puma-serves`. Run steps 7 to 9 again: all green (the system tests run on the new `puma`).
 
 ## Risks
 
@@ -297,6 +307,8 @@ Not checked: cityofbrass declined Steep and rbs_rails (out of scope in the upgra
 - Another gem or engine that narrows `I18n.config` the same way is not prevented by this fix. The guard catches it in any test that triggers it.
 - The guard adds a check after every test of the root suite, the system tests and the importer engine suite, but not to the engine suites with their own dummy apps (see Invariants). A future test that changes the app locales or `I18n.config` on purpose must restore them, or the guard fails it. That is the intended contract. In system tests `Capybara.reset_sessions!` runs before the teardown callbacks, so the guard does not race the server thread.
 - `bootsnap` 1.27 changes how the precompile keys its cache (relative to an inferred `Bootsnap.app_root`), and 1.27 drops YAML caching for Psych below 4 (Ruby 4.0 ships Psych 5). The app never reads the cache, so neither change reaches runtime. The one exposure is the Docker build's precompile step: if 1.27.1 broke it, the image build would fail. Step 11 runs that step on a scratch cache directory. The test suites do not run bootsnap code; they prove only that the app still loads the gem.
+- `puma` serves production. 7.2.4 escapes control characters in error log lines (the request log it also escapes is off here: no `log_requests`) and keeps an absolute-form request path as the client sent it; a log parser that expected raw bytes would see escapes, and nothing in this repository parses `puma` logs. It is a patch release on the same 7.2 line. Step 14 starts `puma` with `config/puma.rb` and the system tests run on it; not covered is the production container on Linux, which the delivery records as a limitation, like the `bootsnap` precompile.
+- `rdoc` 8.2.0 is a minor release, and it loads at every boot through `sdoc`, production included. A load-time break would fail the boot: step 14's `puma` run and the reruns of steps 7 to 9 boot the app on it. No test covers documentation generation (`rake doc:rails`).
 - The guard assumes the `Simple` backend (`initialized?`). The test environment uses `I18n::Backend::Simple` (checked). Another backend would raise `NoMethodError`, which is loud, not silent.
 - The seed 60392 reproduction needed the fd6b5a8 test file, which was not on `main` when step 2 ran (2026-12-23, before #178 merged). The check added it as a temporary, uncommitted file. Since #178, `test/lib/core_rules/rulebook_test.rb` is tracked on `main`, so step 2 must not run again as written: its `git show … >` and `rm` would change a tracked file. Step 11 reruns only steps 7 to 9, and seed 60392 there runs on the merged test set. During planning the same order was reproduced on `main` by injecting a copy of that file at its sorted position, and the trace pointed at `JobsDashboardTest#test_admin_can_open_the_jobs_dashboard`. With the callback and a copy of the guard patched in from outside the worktree, the same order logged no `Translation missing` and no guard hit. That worktree had no `node_modules`, so asset errors still failed many pages; step 2 repeats the check with assets present.
 
@@ -312,7 +324,9 @@ Not checked: cityofbrass declined Steep and rbs_rails (out of scope in the upgra
 - A test that never loads any translation, and leaves `I18n.config` offering every app locale, passes the guard → `test/translations_test_helper_test.rb` `test_passes_while_no_translation_is_loaded`
 - A test that leaves every app locale loaded passes the guard → `test/translations_test_helper_test.rb` `test_passes_when_every_app_locale_is_loaded`
 - A test that leaves `I18n.config` narrowed to English fails by name, and the next test finds Dutch and Italian available again → `test/translations_test_helper_test.rb` `test_names_the_test_that_left_a_narrowed_I18n_config`
-- A fresh `bundle exec bundle-audit check --update` reports no vulnerability → check: Order of work step 11, recorded as `delivery-evidence` `bundle-audit`.
+- A fresh `bundle exec bundle-audit check --update` reports no vulnerability → check: Order of work step 14, recorded as `delivery-evidence` `bundle-audit`.
+- The app still boots with `rdoc` 8.2.0, which loads at every boot through `sdoc` → check: Order of work step 14 (the `puma-serves` run and the reruns of steps 7 to 9, recorded as evidence).
+- `puma` still serves the home page and the admin login with status 200 → check: Order of work step 14, recorded as `delivery-evidence` `puma-serves`; the system tests, which run on `puma`, recorded as `system`. Not covered: the production container on Linux, recorded as a limitation.
 - The app still boots, every suite stays green, and a local `bootsnap precompile app/ lib/` still succeeds with `bootsnap` 1.27.1 → check: Order of work step 11 (`bin/rails runner`, `bootsnap precompile` on a scratch cache directory recorded as `delivery-evidence` `bootsnap-precompile`, then the full suite with seeds 60392 and 12345, the importer suite and the system tests). A lock file change has no test of its own. Not covered: the Linux image build, which compiles 1.27.1's C extension under `RAILS_ENV=production`. The delivery records that as a limitation (`delivery-evidence note --limitation`), so the PR body says the Docker build did not run.
 - Query count: the `/jobs` callback runs no query → not tested separately: `load_translations` calls only `I18n.eager_load!`, which reads files, not the database; the diff review confirms it.
 - Invariant: whenever the translations are loaded they hold en, nl and it, enforced by `MissionControlController#load_translations` → `test/integration/jobs_dashboard_test.rb` `test_opening_the_jobs_dashboard_first_keeps_the_Dutch_and_Italian_translations`
@@ -393,5 +407,20 @@ No findings.
 - Signatures and a design decision still showed the guard before review round 1 (`Rails.application.config.i18n`, always "locales"), and step 5 and Test setup said eight helper tests where there are nine → fixed (Signatures match the code, the design decision names `I18n::Config.new.available_locales`, and both counts mention the ninth test)
 
 ### Round 13 (Claude opus, fresh session, widened plan for bootsnap)
+
+No findings.
+
+### Round 14 (Claude opus, fresh session, widened plan for puma and rdoc)
+- Step 14 started `puma` in development, but the worktree has no development database, so `migration_error = :page_load` would answer both pages with a 500 → fixed (step 14 runs `bin/rails db:prepare` first, which creates and seeds a development database in this worktree only)
+- The impact line and the `puma` risk counted the `REMOTE_USER` request-log fix as effective, but `config/puma.rb` does not set `log_requests` → fixed (three of the five fixes do not apply here; the risk names only the error log escaping)
+- Step 14's `bin/rails db:prepare` loads a schema and seeds, which rule 9 names and the plan never approved → fixed (step 14 starts `puma` with `RAILS_ENV=test` on the test database the suites already built; no database command runs)
+- Step 14's `puma` listened on every interface through `config/puma.rb`'s `port`, with seeded admin logins → fixed (the command adds `-b tcp://127.0.0.1:<free port>`, and `lsof` confirms no other address listens; the bind is the safeguard, because the test database keeps fixture logins)
+- A Round 14 fix note said the test environment has no seeded logins, but the test database keeps fixture logins → fixed (the note and step 14 name the 127.0.0.1 bind as the safeguard)
+- Step 14's `lsof` listed every socket on the machine, so it could not show where this `puma` listens → fixed (`lsof -a -p <puma pid>`)
+- The plan said the `puma` and `rdoc` advisories were published after 2026-12-23, but they were published earlier and added to ruby-advisory-db later → fixed (In scope and Decisions say added to ruby-advisory-db after the `bootsnap` audit, with the dates)
+- The `rdoc` target range differed between sections → fixed (8.2.0 or later within 8.x everywhere)
+- The plan called `rdoc` runtime-free, but `gem "sdoc"` is in the default group, so `Bundler.require` loads `sdoc` and with it `rdoc` at every boot, production included → fixed (Affected users, Integration points and the risk say so, checked with `bin/rails runner`; a Proof line names the boot checks of step 14 that cover it)
+
+### Round 15 (Claude opus, fresh session, widened plan for puma and rdoc)
 
 No findings.
