@@ -24,6 +24,8 @@ class ActiveSupport::TestCase
     I18n.locale = I18n.default_locale
   end
 
+  include TranslationsTestHelper
+
   # Add more helper methods to be used by all tests here...
 end
 
